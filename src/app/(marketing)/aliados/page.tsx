@@ -13,7 +13,7 @@ export default function AliadosPage() {
       <PageHero
         eyebrow="Respaldo"
         title="Nuestras aseguradoras aliadas"
-        subtitle="Contamos con convenio con 18 compañías de seguros líderes en el mercado asegurador. Eso nos permite comparar y elegir la mejor alternativa para cada protección, sin necesidad de atarte a una sola compañía."
+        subtitle="Contamos con 18 compañías de seguros líderes en el mercado asegurador. Eso nos permite comparar y elegir la mejor alternativa para cada protección, sin necesidad de atarte a una sola compañía."
         photoSrc={PHOTO.aliados}
       />
 

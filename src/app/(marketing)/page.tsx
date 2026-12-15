@@ -22,7 +22,6 @@ import { FootprintWatermark } from '@/shared/components/brand-frame'
 import { FootprintTrail } from '@/shared/components/footprint-trail'
 import { PHOTO, photo } from '@/shared/lib/photos'
 import {
-  PARTNERS,
   COMPANY,
   ABOUT_BULLETS,
   TRUST_STATS,
@@ -130,7 +129,7 @@ export default async function HomePage() {
               Seguros confiables, cuando los necesites
             </h2>
             <p className="mt-4 text-navy-600">
-              Comparamos entre más de 15 aseguradoras para encontrar la protección que se ajusta a ti.
+              Comparamos entre 18 aseguradoras para encontrar la protección que se ajusta a ti.
             </p>
           </div>
 
@@ -200,7 +199,7 @@ export default async function HomePage() {
               href="/aliados"
               className="inline-flex items-center gap-1 text-sm font-semibold text-brand-accent hover:underline"
             >
-              Ver las {PARTNERS.length} aseguradoras <ArrowUpRight className="h-4 w-4" />
+              Ver las 18 aseguradoras <ArrowUpRight className="h-4 w-4" />
             </Link>
           </Container>
         </div>
