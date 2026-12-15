@@ -61,12 +61,13 @@ export const PARTNERS: readonly Partner[] = [
 export const COMPANY = {
   tagline: 'Tranquilidad y protección con soluciones de seguros a tu medida.',
   mision:
-    'Brindar tranquilidad y protección a personas, familias y empresas a través ' +
-    'de soluciones de seguros personalizadas, con asesoría transparente y ' +
-    'acompañamiento en cada etapa.',
+    'Proteger el patrimonio, los proyectos y la tranquilidad de nuestros clientes ' +
+    'mediante una asesoría especializada, cercana y transparente, conectándolos con ' +
+    'soluciones aseguradoras que respondan verdaderamente a sus necesidades.',
   vision:
-    'Ser la agencia de seguros de referencia en Colombia por la calidad de su ' +
-    'asesoría, la solidez de sus aliados y la confianza de quienes protege.',
+    'Consolidarnos como una agencia de seguros referente en Colombia por nuestra ' +
+    'excelencia técnica, capacidad de servicio y cercanía con nuestros clientes, ' +
+    'construyendo relaciones de largo plazo basadas en confianza y resultados.',
   filosofia: [
     {
       title: 'Transparencia',
