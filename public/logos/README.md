@@ -13,7 +13,12 @@ se ve roto mientras llegan los que faltan.
 
 ## Estado actual
 
-Publicados: los 20 aliados del listado.
+Publicados: los 21 aliados del listado.
+
+Nota sobre Quálitas: hay DOS aliados distintos. `qualitas-assistance.png`
+(Qualitas Assistance, asistencia) y `qualitas-seguros.png` (Quálitas Compañía
+de Seguros, logo vertical de seeklogo con fondo blanco opaco; se recortó el
+margen blanco y se normalizó a 120 px de alto).
 
 Nota sobre "Grancolombiana de Fianzas": el aliado es
 `grancolombianadefianzas.com` (S.A.S.). El logo oficial solo existe en versión

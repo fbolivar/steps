@@ -53,6 +53,7 @@ export const PARTNERS: readonly Partner[] = [
   { name: 'Grancolombiana de Fianzas', logo: 'grancolombiana-fianzas.png', ratio: 3.04, dark: true },
   { name: 'Colmédica', logo: 'colmedica.png', ratio: 5.48 },
   { name: 'Qualitas Assistance', logo: 'qualitas-assistance.png', ratio: 2.39 },
+  { name: 'Quálitas Seguros', logo: 'qualitas-seguros.png', ratio: 0.71 },
   { name: 'BMI', logo: 'bmi.png', ratio: 2.52 },
 ] as const
 
