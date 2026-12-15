@@ -20,7 +20,7 @@ type SubmitArgs = Database['public']['Functions']['submit_quote_request']['Args'
  */
 const QuoteSchema = z.object({
   tenantSlug: z.string().min(1),
-  segment: z.enum(['personas', 'empresas']),
+  segment: z.enum(['personas', 'empresas', 'colectivos']),
   insuranceLineSlug: z.string().min(1),
   contactName: z.string().min(2, 'Ingresa tu nombre.'),
   contactDocument: z.string().min(4, 'Ingresa tu número de documento.'),

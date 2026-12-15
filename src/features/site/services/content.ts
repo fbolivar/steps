@@ -11,7 +11,7 @@ export type InsuranceLine = Tables<'insurance_lines'>
  * Lectura pública vía RLS (lines_public_read) con la anon key.
  */
 export const getInsuranceLines = cache(
-  async (tenantId: string, segment?: 'personas' | 'empresas'): Promise<InsuranceLine[]> => {
+  async (tenantId: string, segment?: 'personas' | 'empresas' | 'colectivos'): Promise<InsuranceLine[]> => {
     const supabase = await createClient()
     let q = supabase
       .from('insurance_lines')

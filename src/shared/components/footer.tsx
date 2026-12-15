@@ -13,6 +13,7 @@ const FOOTER_SERVICES = [
   { label: 'Autos', href: '/seguros/personas/auto' },
   { label: 'Hogar', href: '/seguros/personas/hogar' },
   { label: 'Empresas', href: '/seguros/empresas' },
+  { label: 'Colectivos', href: '/seguros/colectivos' },
 ]
 
 export function Footer({ tenant }: { tenant: Tenant }) {

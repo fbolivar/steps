@@ -3,6 +3,7 @@ export const NAV_LINKS = [
   { href: '/nosotros', label: 'Nosotros' },
   { href: '/seguros/personas', label: 'Personas' },
   { href: '/seguros/empresas', label: 'Empresas' },
+  { href: '/seguros/colectivos', label: 'Colectivos' },
   { href: '/aliados', label: 'Aliados' },
   { href: '/contacto', label: 'Contacto' },
 ] as const
@@ -102,13 +103,18 @@ export const CONTACT_AREAS = [
 export const SEGMENTS = {
   personas: {
     slug: 'personas',
-    title: 'Seguros para personas y familias',
+    title: 'Seguros para personas',
     subtitle: 'Protege lo que más importa: tu vida, tu salud, tu hogar y tu tranquilidad.',
   },
   empresas: {
     slug: 'empresas',
-    title: 'Seguros para empresas y cooperativas',
+    title: 'Seguros para empresas',
     subtitle: 'Gestión integral de riesgos para tu operación, tu equipo y tu patrimonio.',
+  },
+  colectivos: {
+    slug: 'colectivos',
+    title: 'Seguros colectivos',
+    subtitle: 'Protección en grupo para los integrantes de tu empresa, cooperativa o asociación.',
   },
 } as const
 

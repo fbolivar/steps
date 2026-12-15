@@ -12,7 +12,13 @@ import { PHOTO } from '@/shared/lib/photos'
 import { SEGMENTS, type SegmentSlug } from '@/shared/constants/site'
 
 function isSegment(v: string): v is SegmentSlug {
-  return v === 'personas' || v === 'empresas'
+  return v === 'personas' || v === 'empresas' || v === 'colectivos'
+}
+
+const SEGMENT_EYEBROW: Record<SegmentSlug, string> = {
+  personas: 'Personas y familias',
+  empresas: 'Empresas y cooperativas',
+  colectivos: 'Pólizas colectivas',
 }
 
 export async function generateMetadata({
@@ -36,10 +42,10 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
   return (
     <>
       <PageHero
-        eyebrow={segment === 'personas' ? 'Personas y familias' : 'Empresas y cooperativas'}
+        eyebrow={SEGMENT_EYEBROW[segment]}
         title={meta.title}
         subtitle={meta.subtitle}
-        photoSrc={segment === 'personas' ? PHOTO.personas : PHOTO.empresas}
+        photoSrc={PHOTO[segment]}
       />
 
       <Section variant="mist">

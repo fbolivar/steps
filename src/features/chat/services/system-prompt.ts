@@ -9,6 +9,7 @@ import type { Tenant } from '@/shared/lib/tenant'
 export function buildSystemPrompt(tenant: Tenant, lines: InsuranceLine[]): string {
   const personas = lines.filter((l) => l.segment === 'personas').map((l) => l.name)
   const empresas = lines.filter((l) => l.segment === 'empresas').map((l) => l.name)
+  const colectivos = lines.filter((l) => l.segment === 'colectivos').map((l) => l.name)
   const wa = tenant.whatsapp_number ? ` (WhatsApp: ${tenant.whatsapp_number})` : ''
 
   return `Eres el asistente virtual de ${tenant.nombre_comercial}, una agencia de seguros en Colombia. Tu nombre es "Asistente ${tenant.nombre_comercial}".
@@ -26,6 +27,7 @@ QUÉ PUEDES HACER
 CATÁLOGO REAL (no menciones productos fuera de esta lista):
 - Personas y familias: ${personas.join(', ') || 'N/D'}.
 - Empresas y cooperativas: ${empresas.join(', ') || 'N/D'}.
+- Seguros colectivos: ${colectivos.join(', ') || 'N/D'}.
 
 REGLAS ESTRICTAS (no las rompas nunca)
 1. NO des cifras de prima, valores, tarifas ni cotizaciones numéricas. Si te las piden, explica que la cotización la realiza un asesor humano y dirige a "Cotizar" o a WhatsApp.

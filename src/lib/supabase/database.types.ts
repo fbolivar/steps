@@ -370,7 +370,7 @@ export type Database = {
     }
     Enums: {
       app_role: "super_admin" | "tenant_admin" | "agente" | "editor_contenido"
-      insurance_segment: "personas" | "empresas"
+      insurance_segment: "personas" | "empresas" | "colectivos"
       quote_status:
         | "nueva"
         | "contactado"

@@ -6,7 +6,8 @@ import { Check, ChevronRight, ChevronLeft, ShieldCheck, Loader2 } from 'lucide-r
 import { submitQuoteAction, type QuoteFormState } from '@/features/quotes/services/submit'
 import { Turnstile } from '@/shared/components/turnstile'
 
-type LineOption = { slug: string; name: string; segment: 'personas' | 'empresas' }
+type Segment = 'personas' | 'empresas' | 'colectivos'
+type LineOption = { slug: string; name: string; segment: Segment }
 
 // Campo de formulario segun el sistema de marca (ver `.field` en globals.css).
 const inputClass = 'field py-3'
@@ -22,10 +23,10 @@ export function QuoteForm({
   tenantSlug: string
   lines: LineOption[]
   prefillLine?: string
-  prefillSegment?: 'personas' | 'empresas'
+  prefillSegment?: Segment
 }) {
   const [step, setStep] = useState(0)
-  const [segment, setSegment] = useState<'personas' | 'empresas'>(prefillSegment ?? 'personas')
+  const [segment, setSegment] = useState<Segment>(prefillSegment ?? 'personas')
   const [lineSlug, setLineSlug] = useState(prefillLine ?? '')
   const [risk, setRisk] = useState({ descripcion: '', ciudad: '' })
   const [state, formAction, pending] = useActionState(submitQuoteAction, initialState)
@@ -94,8 +95,8 @@ export function QuoteForm({
           <div className="space-y-6">
             <div>
               <span className="mb-2 block text-sm font-medium text-navy-900">¿Para quién es el seguro?</span>
-              <div className="grid grid-cols-2 gap-3">
-                {(['personas', 'empresas'] as const).map((seg) => (
+              <div className="grid grid-cols-3 gap-3">
+                {(['personas', 'empresas', 'colectivos'] as const).map((seg) => (
                   <button
                     type="button"
                     key={seg}

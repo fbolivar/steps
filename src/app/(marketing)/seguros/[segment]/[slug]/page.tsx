@@ -11,7 +11,7 @@ import { photo } from '@/shared/lib/photos'
 import { SEGMENTS, type SegmentSlug } from '@/shared/constants/site'
 
 function isSegment(v: string): v is SegmentSlug {
-  return v === 'personas' || v === 'empresas'
+  return v === 'personas' || v === 'empresas' || v === 'colectivos'
 }
 
 export async function generateMetadata({
@@ -38,6 +38,12 @@ const BENEFITS: Record<SegmentSlug, string[]> = {
     'Programas a la medida de tu sector',
     'Gestión centralizada de todas tus pólizas',
     'Soporte en siniestros con respaldo técnico',
+  ],
+  colectivos: [
+    'Coberturas pensadas para grupos y afiliados',
+    'Condiciones y tarifas según el tamaño del colectivo',
+    'Administración centralizada de altas y bajas',
+    'Acompañamiento a la organización y a sus integrantes',
   ],
 }
 
@@ -101,8 +107,10 @@ export default async function LineDetailPage({
               ))}
             </ul>
             {line.body_mdx && (
-              <div className="prose mt-8 max-w-none text-navy-700">
-                <p>{line.body_mdx}</p>
+              <div className="mt-8 space-y-4 leading-relaxed text-navy-700">
+                {line.body_mdx.split(/\n\n+/).map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
               </div>
             )}
           </div>

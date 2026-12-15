@@ -18,7 +18,14 @@ export default async function CotizarPage({
   const lines = await getInsuranceLines(tenant.id)
 
   const options = lines.map((l) => ({ slug: l.slug, name: l.name, segment: l.segment }))
-  const prefillSegment = segmento === 'empresas' ? 'empresas' : segmento === 'personas' ? 'personas' : undefined
+  const prefillSegment =
+    segmento === 'empresas'
+      ? 'empresas'
+      : segmento === 'colectivos'
+        ? 'colectivos'
+        : segmento === 'personas'
+          ? 'personas'
+          : undefined
 
   return (
     <>

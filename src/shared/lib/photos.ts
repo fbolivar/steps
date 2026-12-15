@@ -83,9 +83,12 @@ const LINE_THEME: Record<string, keyof typeof FILES> = {
   'cumplimiento-p': 'contract',
   'gestion-patrimonial': 'businesswoman',
 
-  // --- Empresas (18/18, todas distintas) ---
+  // --- Colectivos (pólizas en grupo) ---
   'vida-empresarial': 'family3',
   'salud-colectiva': 'health',
+  'colectivo-autos': 'van',
+
+  // --- Empresas ---
   'exequias-empresas': 'family2',
   decenal: 'construction',
   'rc-ambiental': 'environment',
@@ -104,6 +107,9 @@ const LINE_THEME: Record<string, keyof typeof FILES> = {
   agropecuario: 'farm',
   credito: 'finance',
   'garantia-pagos': 'payment',
+  'cauciones-judiciales': 'contract',
+  'todo-riesgo-construccion': 'construction',
+  multirriesgo: 'building',
 }
 
 const PORTRAITS: (keyof typeof FILES)[] = ['p_man', 'p_woman', 'p_man2', 'p_woman2']
@@ -134,6 +140,7 @@ export const PHOTO = {
   contact: img('office'),
   personas: img('family2'),
   empresas: img('team'),
+  colectivos: img('boardroom'),
   nosotros: img('handshake'),
   aliados: img('office'),
 } as const

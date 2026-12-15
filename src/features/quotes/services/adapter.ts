@@ -22,7 +22,7 @@ import 'server-only'
 
 export type QuoteInput = {
   tenantSlug: string
-  segment: 'personas' | 'empresas'
+  segment: 'personas' | 'empresas' | 'colectivos'
   insuranceLineSlug: string
   riskPayload: Record<string, unknown>
 }
