@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
+import Link from 'next/link'
 import { Loader2 } from 'lucide-react'
 import { loginAction, type LoginState } from '@/features/auth/services/actions'
 
@@ -42,6 +43,12 @@ export function LoginForm() {
           'Ingresar'
         )}
       </button>
+      <Link
+        href="/recuperar"
+        className="block text-center text-sm text-brand-primary hover:underline"
+      >
+        ¿Olvidaste tu contraseña?
+      </Link>
     </form>
   )
 }

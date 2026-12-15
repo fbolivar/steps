@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { LogOut, Inbox, Building2, Settings } from 'lucide-react'
+import { LogOut, Inbox, Building2, Settings, UserCircle } from 'lucide-react'
 import { getPortalContext, canManageQuotes } from '@/features/auth/services/session'
 import { logoutAction } from '@/features/auth/services/actions'
 import { Logo } from '@/shared/components/logo'
@@ -29,6 +29,7 @@ export default async function PortalLayout({ children }: { children: React.React
       show: ctx.role === 'tenant_admin' || ctx.role === 'super_admin',
     },
     { href: '/admin', label: 'Tenants', icon: Building2, show: ctx.role === 'super_admin' },
+    { href: '/portal/cuenta', label: 'Mi cuenta', icon: UserCircle, show: true },
   ].filter((i) => i.show)
 
   const navItemClass =
