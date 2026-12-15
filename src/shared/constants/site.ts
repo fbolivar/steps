@@ -4,7 +4,7 @@ export const NAV_LINKS = [
   { href: '/seguros/personas', label: 'Personas' },
   { href: '/seguros/empresas', label: 'Empresas' },
   { href: '/seguros/colectivos', label: 'Colectivos' },
-  { href: '/aliados', label: 'Aliados' },
+  { href: '/aliados', label: 'Aseguradoras' },
   { href: '/contacto', label: 'Contacto' },
 ] as const
 

@@ -19,7 +19,7 @@ export default async function AliadosPage() {
     <>
       <PageHero
         eyebrow="Respaldo"
-        title="Nuestras aseguradoras aliadas"
+        title="Nuestras aseguradoras"
         subtitle={`Contamos con ${copy.partnersCount} compañías de seguros líderes en el mercado asegurador. Eso nos permite comparar y elegir la mejor alternativa para cada protección, sin necesidad de atarte a una sola compañía.`}
         photoSrc={images.aliados}
       />
