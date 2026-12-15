@@ -15,16 +15,21 @@ se ve roto mientras llegan los que faltan.
 
 Publicados: los 20 aliados del listado.
 
-Nota sobre "Seguros GranColombia": el aliado es la **agencia de seguros**
-`segurosgrancolombia.com`, que no debe confundirse con la Aseguradora
-Grancolombiana S.A. (en liquidación). Por eso el nombre en `PARTNERS` dice
-GranColombia y no "Grancolombiana".
+Nota sobre "Grancolombiana de Fianzas": el aliado es
+`grancolombianadefianzas.com` (S.A.S.). El logo oficial solo existe en versión
+de color claro para fondo oscuro (`h5-logo-light.png`, texto blanco/naranja
+sobre negro), por eso en `PARTNERS` lleva `dark: true` y `<PartnerLogo/>` lo
+monta sobre una cápsula oscura para que lea sobre las tarjetas blancas.
+(Antes esta entrada era "Seguros GranColombia" con `grancolombia.png`; el
+cliente pidió reemplazarla por Grancolombiana de Fianzas.)
 
 Tres archivos no salieron de la web de la compañía: `zurich.svg` (CDN
 corporativo de Zurich, aportado por el cliente) y `seguros-mundial.png`
 (seeklogo, aportado por el cliente; se verificó que la forma coincide con la
 versión oficial de su web, y trae fondo blanco opaco en vez de transparente) y
-`grancolombia.png` (web de la agencia, aportado por el cliente).
+`grancolombiana-fianzas.png` (logo claro oficial `h5-logo-light.png` de
+`grancolombianadefianzas.com`, aportado por el cliente; fondo negro, se muestra
+en cápsula oscura).
 
 Todos los publicados se tomaron de la web oficial de cada compañía. Se
 recortaron los márgenes transparentes y se reescalaron a 120 px de alto; no se

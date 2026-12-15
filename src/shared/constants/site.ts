@@ -25,6 +25,12 @@ export type Partner = {
    *   node -e "..." | o revisa public/logos/README.md
    */
   ratio?: number
+  /**
+   * El archivo es un logotipo de color claro pensado para fondo oscuro (texto
+   * blanco/naranja sobre negro). Se renderiza dentro de una cápsula oscura para
+   * que lea nítido sobre las tarjetas blancas, en vez de verse como un recuadro.
+   */
+  dark?: boolean
 }
 
 export const PARTNERS: readonly Partner[] = [
@@ -44,7 +50,7 @@ export const PARTNERS: readonly Partner[] = [
   { name: 'Mapfre', logo: 'mapfre.png', ratio: 6.62 },
   { name: 'Confianza', logo: 'confianza.png', ratio: 3.21 },
   { name: 'Previsora', logo: 'previsora.png', ratio: 5.94 },
-  { name: 'Seguros GranColombia', logo: 'grancolombia.png', ratio: 4.74 },
+  { name: 'Grancolombiana de Fianzas', logo: 'grancolombiana-fianzas.png', ratio: 3.04, dark: true },
   { name: 'Colmédica', logo: 'colmedica.png', ratio: 5.48 },
   { name: 'Qualitas Assistance', logo: 'qualitas-assistance.png', ratio: 2.39 },
   { name: 'BMI', logo: 'bmi.png', ratio: 2.52 },

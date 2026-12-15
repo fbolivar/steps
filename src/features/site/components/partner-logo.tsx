@@ -56,7 +56,7 @@ export function PartnerLogo({
     return <span className={cn('font-semibold text-navy-600', className)}>{partner.name}</span>
   }
 
-  return (
+  const img = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={`/logos/${partner.logo}`}
@@ -68,4 +68,14 @@ export function PartnerLogo({
       className={cn('w-auto max-w-full object-contain', className)}
     />
   )
+
+  // Logo de color claro: su fondo negro se funde con esta cápsula oscura, de
+  // modo que lee nítido sobre la tarjeta blanca en vez de verse como un recuadro.
+  if (partner.dark) {
+    return (
+      <span className="flex items-center justify-center rounded-xl bg-black px-4 py-2">{img}</span>
+    )
+  }
+
+  return img
 }
