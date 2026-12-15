@@ -20,17 +20,18 @@ import { TestimonialsRotator } from '@/features/site/components/testimonials-rot
 import { TeamAvatar } from '@/features/site/components/team-avatar'
 import { FootprintWatermark } from '@/shared/components/brand-frame'
 import { FootprintTrail } from '@/shared/components/footprint-trail'
-import { PHOTO, photo } from '@/shared/lib/photos'
+import { photo } from '@/shared/lib/photos'
 import { ABOUT_BULLETS, TRUST_STATS, PROCESS_STEPS, TEAM } from '@/shared/constants/site'
-import { getSiteCopy } from '@/features/cms/services/content'
+import { getSiteCopy, getSiteImages } from '@/features/cms/services/content'
 
 const STEP_ICONS = [FileText, Settings2, ShieldStep]
 
 export default async function HomePage() {
   const tenant = await getActiveTenant()
-  const [personas, copy] = await Promise.all([
+  const [personas, copy, images] = await Promise.all([
     getInsuranceLines(tenant.id, 'personas'),
     getSiteCopy(tenant.id),
+    getSiteImages(tenant.id),
   ])
   const services = personas.slice(0, 4)
 
@@ -41,7 +42,7 @@ export default async function HomePage() {
         <ImagePlaceholder
           rounded="rounded-none"
           showLabel={false}
-          src={PHOTO.hero}
+          src={images.hero}
           className="absolute inset-0"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-brand-primary via-brand-primary/90 to-brand-primary/40" />
@@ -90,7 +91,7 @@ export default async function HomePage() {
       {/* ===== ABOUT ===== */}
       <Section variant="mist">
         <Container className="grid items-center gap-12 lg:grid-cols-2">
-          <ImagePlaceholder src={PHOTO.about} className="aspect-[4/3] w-full" />
+          <ImagePlaceholder src={images.about} className="aspect-[4/3] w-full" />
           <div>
             <Eyebrow>Nosotros</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">Porque tu tranquilidad importa</h2>
@@ -138,7 +139,7 @@ export default async function HomePage() {
                 href={`/seguros/${seg.slug}`}
                 className="card-soft group overflow-hidden transition-shadow hover:shadow-card"
               >
-                <ImagePlaceholder src={PHOTO[seg.slug]} className="aspect-[16/10] w-full" />
+                <ImagePlaceholder src={images[seg.slug]} className="aspect-[16/10] w-full" />
                 <div className="p-6">
                   <h3 className="text-xl font-semibold text-navy-900">{seg.title}</h3>
                   <p className="mt-2 text-sm text-navy-600">{seg.subtitle}</p>
@@ -264,7 +265,7 @@ export default async function HomePage() {
       <Section>
         <Container className="grid items-center gap-12 lg:grid-cols-2">
           <div className="relative">
-            <ImagePlaceholder src={PHOTO.advisory} className="aspect-[4/3] w-full" />
+            <ImagePlaceholder src={images.advisory} className="aspect-[4/3] w-full" />
             <div className="absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-brand-primary px-5 py-3 text-white shadow-card">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
                 <Phone className="h-4 w-4" />
@@ -303,7 +304,7 @@ export default async function HomePage() {
 
       {/* ===== CTA BAND (foto) ===== */}
       <section className="relative overflow-hidden">
-        <ImagePlaceholder rounded="rounded-none" showLabel={false} src={PHOTO.ctaBand} className="absolute inset-0" />
+        <ImagePlaceholder rounded="rounded-none" showLabel={false} src={images.ctaBand} className="absolute inset-0" />
         <div className="absolute inset-0 bg-brand-primary/85" />
         <FootprintWatermark />
         <Container className="relative py-20 text-center text-white">
@@ -325,7 +326,7 @@ export default async function HomePage() {
           <div className="brand-gradient relative overflow-hidden rounded-3xl">
             <FootprintWatermark />
             <div className="relative grid items-center gap-6 md:grid-cols-2">
-              <ImagePlaceholder src={PHOTO.finalCta} showLabel={false} rounded="rounded-none" className="h-full min-h-[220px] w-full" />
+              <ImagePlaceholder src={images.finalCta} showLabel={false} rounded="rounded-none" className="h-full min-h-[220px] w-full" />
               <div className="p-8 text-white sm:p-12">
                 <h2 className="text-3xl font-bold sm:text-4xl">Protege lo que más importa</h2>
                 <p className="mt-3 text-white/70">

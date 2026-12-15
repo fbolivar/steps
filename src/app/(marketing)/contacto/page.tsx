@@ -4,15 +4,17 @@ import { getActiveTenant } from '@/shared/lib/tenant'
 import { WhatsAppButton } from '@/shared/components/whatsapp-button'
 import { Container, Section } from '@/shared/components/layout-primitives'
 import { PageHero } from '@/shared/components/page-hero'
-import { PHOTO } from '@/shared/lib/photos'
 import { ContactForm } from '@/features/site/components/contact-form'
-import { getSiteCopy } from '@/features/cms/services/content'
+import { getSiteCopy, getSiteImages } from '@/features/cms/services/content'
 
 export const metadata: Metadata = { title: 'Contacto' }
 
 export default async function ContactoPage() {
   const tenant = await getActiveTenant()
-  const { contactAreas } = await getSiteCopy(tenant.id)
+  const [{ contactAreas }, images] = await Promise.all([
+    getSiteCopy(tenant.id),
+    getSiteImages(tenant.id),
+  ])
 
   return (
     <>
@@ -20,7 +22,7 @@ export default async function ContactoPage() {
         eyebrow="Hablemos"
         title="Estamos para asesorarte"
         subtitle="Escríbenos por el canal que prefieras. Te responde un asesor real."
-        photoSrc={PHOTO.contact}
+        photoSrc={images.contact}
       />
 
       <Section variant="mist">

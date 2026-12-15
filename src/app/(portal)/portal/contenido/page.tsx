@@ -1,17 +1,29 @@
 import { redirect } from 'next/navigation'
 import { getPortalContext, canEditContent } from '@/features/auth/services/session'
-import { getSiteCopy } from '@/features/cms/services/content'
+import {
+  getSiteCopy,
+  getSiteImages,
+  getContentMap,
+  CONTENT_KEYS,
+  PHOTO_SLOTS,
+  PHOTO_SLOT_LABELS,
+} from '@/features/cms/services/content'
 import { InstitutionalForm } from '@/features/cms/components/institutional-form'
 import { PhilosophyForm } from '@/features/cms/components/philosophy-form'
 import { SegmentsForm } from '@/features/cms/components/segments-form'
 import { ContactAreasForm } from '@/features/cms/components/contact-areas-form'
+import { ImageSlotForm } from '@/features/cms/components/image-slot-form'
 
 export default async function ContenidoPage() {
   const ctx = await getPortalContext()
   if (!ctx) redirect('/login')
   if (!canEditContent(ctx.role)) redirect('/portal')
 
-  const copy = await getSiteCopy(ctx.tenant.id)
+  const [copy, images, map] = await Promise.all([
+    getSiteCopy(ctx.tenant.id),
+    getSiteImages(ctx.tenant.id),
+    getContentMap(ctx.tenant.id),
+  ])
 
   return (
     <div className="mx-auto max-w-3xl space-y-10">
@@ -44,6 +56,20 @@ export default async function ContenidoPage() {
 
       <Section title="Contacto" hint="Buzones por área que aparecen en la página de contacto.">
         <ContactAreasForm areas={copy.contactAreas} />
+      </Section>
+
+      <Section title="Imágenes" hint="Fotos de portada y de secciones del sitio. Sube la tuya o restablece la de muestra.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {PHOTO_SLOTS.map((slot) => (
+            <ImageSlotForm
+              key={slot}
+              slot={slot}
+              label={PHOTO_SLOT_LABELS[slot]}
+              currentUrl={images[slot]}
+              isCustom={CONTENT_KEYS.image(slot) in map}
+            />
+          ))}
+        </div>
       </Section>
     </div>
   )

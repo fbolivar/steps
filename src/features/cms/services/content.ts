@@ -2,6 +2,26 @@ import 'server-only'
 import { cache } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { COMPANY, SEGMENTS, CONTACT_AREAS, type SegmentSlug } from '@/shared/constants/site'
+import { PHOTO } from '@/shared/lib/photos'
+
+/** Slots de imagen con nombre (héroes y bandas) editables desde el CMS. */
+export type PhotoSlot = keyof typeof PHOTO
+export const PHOTO_SLOTS = Object.keys(PHOTO) as PhotoSlot[]
+
+/** Etiquetas legibles de cada slot para la UI del CMS. */
+export const PHOTO_SLOT_LABELS: Record<PhotoSlot, string> = {
+  hero: 'Portada (home)',
+  about: 'Nosotros / sección "esencia"',
+  advisory: 'Asesoría',
+  ctaBand: 'Banda CTA',
+  finalCta: 'CTA final',
+  contact: 'Contacto',
+  personas: 'Segmento Personas',
+  empresas: 'Segmento Empresas',
+  colectivos: 'Segmento Colectivos',
+  nosotros: 'Nosotros (portada)',
+  aliados: 'Aliados (portada)',
+}
 
 /**
  * CMS fase 1 — textos institucionales.
@@ -35,6 +55,7 @@ export const CONTENT_KEYS = {
   filosofia: 'company.filosofia',
   contactAreas: 'contact.areas',
   segmentSubtitle: (slug: SegmentSlug) => `segment.${slug}.subtitle`,
+  image: (slot: PhotoSlot) => `image.${slot}`,
 } as const
 
 function asString(value: unknown, fallback: string): string {
@@ -104,4 +125,12 @@ export const getSiteCopy = cache(async (tenantId: string): Promise<SiteCopy> => 
     segments,
     contactAreas: asContactAreas(map[CONTENT_KEYS.contactAreas], [...CONTACT_AREAS]),
   }
+})
+
+/** Imágenes resueltas (override subido sobre el default de PHOTO). */
+export const getSiteImages = cache(async (tenantId: string): Promise<Record<PhotoSlot, string>> => {
+  const map = await getContentMap(tenantId)
+  return Object.fromEntries(
+    PHOTO_SLOTS.map((slot) => [slot, asString(map[CONTENT_KEYS.image(slot)], PHOTO[slot])])
+  ) as Record<PhotoSlot, string>
 })

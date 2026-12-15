@@ -6,15 +6,14 @@ import { PageHero } from '@/shared/components/page-hero'
 import { ImagePlaceholder } from '@/shared/components/image-placeholder'
 import { WhatsAppButton } from '@/shared/components/whatsapp-button'
 import { ABOUT_BULLETS } from '@/shared/constants/site'
-import { PHOTO } from '@/shared/lib/photos'
 import { getActiveTenant } from '@/shared/lib/tenant'
-import { getSiteCopy } from '@/features/cms/services/content'
+import { getSiteCopy, getSiteImages } from '@/features/cms/services/content'
 
 export const metadata: Metadata = { title: 'Nosotros' }
 
 export default async function NosotrosPage() {
   const tenant = await getActiveTenant()
-  const { company } = await getSiteCopy(tenant.id)
+  const [{ company }, images] = await Promise.all([getSiteCopy(tenant.id), getSiteImages(tenant.id)])
 
   return (
     <>
@@ -22,7 +21,7 @@ export default async function NosotrosPage() {
         eyebrow="Quiénes somos"
         title={`Somos ${tenant.nombre_comercial}: protegemos lo que construyes. Acompañamos lo que viene.`}
         subtitle={`En ${tenant.nombre_comercial} entendemos que detrás de cada decisión hay proyectos, patrimonio y futuro. Por eso combinamos experiencia, conocimiento y cercanía para ofrecer soluciones de protección que evolucionan contigo.`}
-        photoSrc={PHOTO.nosotros}
+        photoSrc={images.nosotros}
       />
 
       {/* Promesa + esencia en una sola sección, para no duplicar el espaciado */}
@@ -56,7 +55,7 @@ export default async function NosotrosPage() {
 
         {/* Intro con foto + bullets */}
         <Container className="mt-16 grid items-center gap-12 lg:grid-cols-2">
-          <ImagePlaceholder src={PHOTO.about} className="aspect-[4/3] w-full" />
+          <ImagePlaceholder src={images.about} className="aspect-[4/3] w-full" />
           <div>
             <Eyebrow>Nuestra esencia</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">

@@ -4,7 +4,7 @@ import { getInsuranceLines } from '@/features/site/services/content'
 import { QuoteForm } from '@/features/quotes/components/quote-form'
 import { Container, Section } from '@/shared/components/layout-primitives'
 import { PageHero } from '@/shared/components/page-hero'
-import { PHOTO } from '@/shared/lib/photos'
+import { getSiteImages } from '@/features/cms/services/content'
 
 export const metadata: Metadata = { title: 'Cotizar' }
 
@@ -15,7 +15,7 @@ export default async function CotizarPage({
 }) {
   const { linea, segmento } = await searchParams
   const tenant = await getActiveTenant()
-  const lines = await getInsuranceLines(tenant.id)
+  const [lines, images] = await Promise.all([getInsuranceLines(tenant.id), getSiteImages(tenant.id)])
 
   const options = lines.map((l) => ({ slug: l.slug, name: l.name, segment: l.segment }))
   const prefillSegment =
@@ -33,7 +33,7 @@ export default async function CotizarPage({
         eyebrow="Cotización"
         title="Solicita tu cotización"
         subtitle="Tres pasos y listo. Un asesor te contacta con la mejor alternativa. Sin cifras automáticas: atención humana de principio a fin."
-        photoSrc={PHOTO.advisory}
+        photoSrc={images.advisory}
       />
 
       <Section>

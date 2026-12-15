@@ -1,20 +1,24 @@
 import type { Metadata } from 'next'
 import { Container, Section } from '@/shared/components/layout-primitives'
 import { PageHero } from '@/shared/components/page-hero'
-import { PHOTO } from '@/shared/lib/photos'
 import { PARTNERS } from '@/shared/constants/site'
 import { PartnerLogo } from '@/features/site/components/partner-logo'
+import { getActiveTenant } from '@/shared/lib/tenant'
+import { getSiteImages } from '@/features/cms/services/content'
 
 export const metadata: Metadata = { title: 'Aliados' }
 
-export default function AliadosPage() {
+export default async function AliadosPage() {
+  const tenant = await getActiveTenant()
+  const images = await getSiteImages(tenant.id)
+
   return (
     <>
       <PageHero
         eyebrow="Respaldo"
         title="Nuestras aseguradoras aliadas"
         subtitle="Contamos con 18 compañías de seguros líderes en el mercado asegurador. Eso nos permite comparar y elegir la mejor alternativa para cada protección, sin necesidad de atarte a una sola compañía."
-        photoSrc={PHOTO.aliados}
+        photoSrc={images.aliados}
       />
 
       <Section>

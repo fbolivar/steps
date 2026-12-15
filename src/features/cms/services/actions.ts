@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { getPortalContext, canEditContent } from '@/features/auth/services/session'
-import { CONTENT_KEYS } from '@/features/cms/services/content'
+import { CONTENT_KEYS, PHOTO_SLOTS, type PhotoSlot } from '@/features/cms/services/content'
 import { SEGMENTS, type SegmentSlug } from '@/shared/constants/site'
 import type { Json } from '@/lib/supabase/database.types'
 
@@ -42,6 +42,10 @@ async function saveKeys(entries: { key: string; value: Json }[]): Promise<CmsSta
 
   for (const p of PUBLIC_PATHS) revalidatePath(p)
   return { ok: true }
+}
+
+function revalidatePublic() {
+  for (const p of PUBLIC_PATHS) revalidatePath(p)
 }
 
 // --- Institucional: tagline, misión, visión ------------------------------
@@ -139,4 +143,72 @@ export async function saveContactAction(_prev: CmsState, formData: FormData): Pr
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Datos inválidos.' }
 
   return saveKeys([{ key: CONTENT_KEYS.contactAreas, value: parsed.data.areas as Json }])
+}
+
+// --- Imágenes: subir / restablecer ---------------------------------------
+
+const BUCKET = 'site-images'
+const MAX_BYTES = 5 * 1024 * 1024 // 5 MB
+const EXT_BY_TYPE: Record<string, string> = {
+  'image/png': 'png',
+  'image/jpeg': 'jpg',
+  'image/webp': 'webp',
+  'image/gif': 'gif',
+  'image/avif': 'avif',
+}
+
+export async function uploadImageAction(_prev: CmsState, formData: FormData): Promise<CmsState> {
+  const ctx = await getPortalContext()
+  if (!ctx) return { error: 'Tu sesión expiró. Vuelve a iniciar sesión.' }
+  if (!canEditContent(ctx.role)) return { error: 'No tienes permiso para editar el contenido.' }
+
+  const slot = String(formData.get('slot') ?? '') as PhotoSlot
+  if (!PHOTO_SLOTS.includes(slot)) return { error: 'Imagen desconocida.' }
+
+  const file = formData.get('file')
+  if (!(file instanceof File) || file.size === 0) return { error: 'Selecciona un archivo.' }
+  if (file.size > MAX_BYTES) return { error: 'La imagen supera el máximo de 5 MB.' }
+
+  const ext = EXT_BY_TYPE[file.type]
+  if (!ext) return { error: 'Formato no permitido. Usa PNG, JPG, WEBP, GIF o AVIF.' }
+
+  const supabase = await createClient()
+  const path = `${ctx.tenant.id}/${slot}-${Date.now()}.${ext}`
+
+  const { error: upErr } = await supabase.storage
+    .from(BUCKET)
+    .upload(path, file, { contentType: file.type, upsert: false })
+  if (upErr) return { error: 'No se pudo subir la imagen. Inténtalo de nuevo.' }
+
+  const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path)
+  return saveKeys([{ key: CONTENT_KEYS.image(slot), value: pub.publicUrl }])
+}
+
+export async function resetImageAction(_prev: CmsState, formData: FormData): Promise<CmsState> {
+  const ctx = await getPortalContext()
+  if (!ctx) return { error: 'Tu sesión expiró. Vuelve a iniciar sesión.' }
+  if (!canEditContent(ctx.role)) return { error: 'No tienes permiso para editar el contenido.' }
+
+  const slot = String(formData.get('slot') ?? '') as PhotoSlot
+  if (!PHOTO_SLOTS.includes(slot)) return { error: 'Imagen desconocida.' }
+
+  const supabase = await createClient()
+
+  // Quita el override (el sitio vuelve a la imagen por defecto).
+  const { error } = await supabase
+    .from('site_content')
+    .delete()
+    .eq('tenant_id', ctx.tenant.id)
+    .eq('key', CONTENT_KEYS.image(slot))
+  if (error) return { error: 'No se pudo restablecer. Inténtalo de nuevo.' }
+
+  // Limpieza best-effort de los archivos subidos para ese slot.
+  const { data: files } = await supabase.storage.from(BUCKET).list(ctx.tenant.id)
+  const toRemove = (files ?? [])
+    .filter((f) => f.name.startsWith(`${slot}-`))
+    .map((f) => `${ctx.tenant.id}/${f.name}`)
+  if (toRemove.length) await supabase.storage.from(BUCKET).remove(toRemove)
+
+  revalidatePublic()
+  return { ok: true }
 }

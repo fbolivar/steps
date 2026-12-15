@@ -8,8 +8,7 @@ import { ProductLineCard } from '@/features/site/components/product-line-card'
 import { WhatsAppButton } from '@/shared/components/whatsapp-button'
 import { Container, Section } from '@/shared/components/layout-primitives'
 import { PageHero } from '@/shared/components/page-hero'
-import { PHOTO } from '@/shared/lib/photos'
-import { getSiteCopy } from '@/features/cms/services/content'
+import { getSiteCopy, getSiteImages } from '@/features/cms/services/content'
 import { SEGMENTS, type SegmentSlug } from '@/shared/constants/site'
 
 function isSegment(v: string): v is SegmentSlug {
@@ -38,9 +37,10 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
 
   const meta = SEGMENTS[segment]
   const tenant = await getActiveTenant()
-  const [lines, copy] = await Promise.all([
+  const [lines, copy, images] = await Promise.all([
     getInsuranceLines(tenant.id, segment),
     getSiteCopy(tenant.id),
+    getSiteImages(tenant.id),
   ])
 
   return (
@@ -49,7 +49,7 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
         eyebrow={SEGMENT_EYEBROW[segment]}
         title={meta.title}
         subtitle={copy.segments[segment].subtitle}
-        photoSrc={PHOTO[segment]}
+        photoSrc={images[segment]}
       />
 
       <Section variant="mist">
