@@ -18,8 +18,8 @@ export default async function NosotrosPage() {
     <>
       <PageHero
         eyebrow="Quiénes somos"
-        title={`Somos ${tenant.nombre_comercial}: personas que protegen personas.`}
-        subtitle={COMPANY.tagline}
+        title={`Somos ${tenant.nombre_comercial}: protegemos lo que construyes. Acompañamos lo que viene.`}
+        subtitle={`En ${tenant.nombre_comercial} entendemos que detrás de cada decisión hay proyectos, patrimonio y futuro. Por eso combinamos experiencia, conocimiento y cercanía para ofrecer soluciones de protección que evolucionan contigo.`}
         photoSrc={PHOTO.nosotros}
       />
 
@@ -30,9 +30,24 @@ export default async function NosotrosPage() {
           <div>
             <Eyebrow>Nuestra esencia</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">
-              Asesoría transparente, del primer día al siniestro.
+              Más que seguros, respaldo en cada paso.
             </h2>
-            <p className="mt-4 text-navy-600">{COMPANY.mision}</p>
+            <p className="mt-4 text-navy-600">
+              En {tenant.nombre_comercial} creemos que proteger no es simplemente
+              contratar una póliza. Es entender cada riesgo, anticiparnos a lo que
+              puede pasar y acompañar a nuestros clientes cuando realmente nos
+              necesitan.
+            </p>
+            <p className="mt-4 text-navy-600">
+              Somos una agencia de seguros especializada en brindar soluciones para
+              personas y empresas, respaldada por un equipo con amplia experiencia en
+              el sector asegurador y una sólida red de compañías aliadas.
+            </p>
+            <p className="mt-4 text-navy-600">
+              Nuestro propósito es sencillo: que cada cliente tenga la tranquilidad de
+              saber que detrás de cada póliza hay un equipo que conoce su riesgo,
+              entiende sus necesidades y está presente en cada paso.
+            </p>
             <ul className="mt-6 space-y-3">
               {ABOUT_BULLETS.map((b) => (
                 <li key={b} className="flex items-center gap-3 text-navy-700">
