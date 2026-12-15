@@ -21,17 +21,23 @@ import { TeamAvatar } from '@/features/site/components/team-avatar'
 import { FootprintWatermark } from '@/shared/components/brand-frame'
 import { FootprintTrail } from '@/shared/components/footprint-trail'
 import { photo } from '@/shared/lib/photos'
-import { getSiteCopy, getSiteImages, getSitePartners } from '@/features/cms/services/content'
+import {
+  getSiteCopy,
+  getSiteImages,
+  getSitePartners,
+  getSiteHeadings,
+} from '@/features/cms/services/content'
 
 const STEP_ICONS = [FileText, Settings2, ShieldStep]
 
 export default async function HomePage() {
   const tenant = await getActiveTenant()
-  const [personas, copy, images, partners] = await Promise.all([
+  const [personas, copy, images, partners, h] = await Promise.all([
     getInsuranceLines(tenant.id, 'personas'),
     getSiteCopy(tenant.id),
     getSiteImages(tenant.id),
     getSitePartners(tenant.id),
+    getSiteHeadings(tenant.id),
   ])
   const services = personas.slice(0, 4)
 
@@ -52,9 +58,7 @@ export default async function HomePage() {
         <Container className="relative py-24 lg:py-36">
           <div className="max-w-2xl animate-fade-up text-white">
             <Eyebrow onDark>Somos {tenant.nombre_comercial}</Eyebrow>
-            <h1 className="mt-5 text-6xl leading-[0.95] sm:text-8xl">
-              Protección para ti, siempre.
-            </h1>
+            <h1 className="mt-5 text-6xl leading-[0.95] sm:text-8xl">{h['home.hero'].title}</h1>
             <p className="mt-4 font-display text-xl uppercase tracking-display text-brand-soft">
               Cada paso deja una huella, nosotros la protegemos
             </p>
@@ -74,9 +78,7 @@ export default async function HomePage() {
       {/* ===== STATS ===== */}
       <Section className="py-14">
         <Container className="grid items-center gap-8 md:grid-cols-2">
-          <h2 className="text-2xl font-bold text-navy-900 sm:text-3xl">
-            Servicio excepcional, compromiso inquebrantable, siempre para ti.
-          </h2>
+          <h2 className="text-2xl font-bold text-navy-900 sm:text-3xl">{h['home.stats'].title}</h2>
           <dl className="grid grid-cols-3 gap-6">
             {copy.stats.map((s) => (
               <div key={s.label}>
@@ -93,8 +95,8 @@ export default async function HomePage() {
         <Container className="grid items-center gap-12 lg:grid-cols-2">
           <ImagePlaceholder src={images.about} className="aspect-[4/3] w-full" />
           <div>
-            <Eyebrow>Nosotros</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">Porque tu tranquilidad importa</h2>
+            <Eyebrow>{h['home.about'].eyebrow}</Eyebrow>
+            <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">{h['home.about'].title}</h2>
             <p className="mt-4 text-navy-600">{copy.company.vision}</p>
             <ul className="mt-6 space-y-3">
               {copy.aboutBullets.map((b) => (
@@ -123,13 +125,11 @@ export default async function HomePage() {
       <Section>
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>Para quién aseguramos</Eyebrow>
+            <Eyebrow>{h['home.segments'].eyebrow}</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">
-              Soluciones para cada necesidad
+              {h['home.segments'].title}
             </h2>
-            <p className="mt-4 text-navy-600">
-              Personas, empresas y grupos: elige por dónde empezar.
-            </p>
+            <p className="mt-4 text-navy-600">{h['home.segments'].intro}</p>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -158,9 +158,9 @@ export default async function HomePage() {
       <Section variant="mist">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>Seguros destacados</Eyebrow>
+            <Eyebrow>{h['home.services'].eyebrow}</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">
-              Seguros confiables, cuando los necesites
+              {h['home.services'].title}
             </h2>
             <p className="mt-4 text-navy-600">
               Comparamos entre {copy.partnersCount} aseguradoras para encontrar la protección que se
@@ -202,11 +202,9 @@ export default async function HomePage() {
       <Section>
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
-            <Eyebrow>Testimonios</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">Vidas protegidas, clientes felices</h2>
-            <p className="mt-4 max-w-md text-navy-600">
-              La confianza de quienes protegemos es nuestro mejor respaldo.
-            </p>
+            <Eyebrow>{h['home.testimonials'].eyebrow}</Eyebrow>
+            <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">{h['home.testimonials'].title}</h2>
+            <p className="mt-4 max-w-md text-navy-600">{h['home.testimonials'].intro}</p>
             <div className="mt-6 flex items-center gap-3">
               <div className="flex -space-x-2">
                 {[0, 1, 2, 3].map((i) => (
@@ -222,7 +220,7 @@ export default async function HomePage() {
         <div className="mt-14">
           <Container>
             <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">
-              Nuestros aliados aseguradores
+              {h['home.partnersStrip'].title}
             </p>
           </Container>
           {/* A ancho completo: el carrusel se ve mejor sin los márgenes del contenedor. */}
@@ -244,8 +242,8 @@ export default async function HomePage() {
       <Section variant="mist">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>Nuestro equipo</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">Asesoría profesional, trato cercano</h2>
+            <Eyebrow>{h['home.team'].eyebrow}</Eyebrow>
+            <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">{h['home.team'].title}</h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {copy.team.map((m, i) => (
@@ -278,9 +276,9 @@ export default async function HomePage() {
             </div>
           </div>
           <div>
-            <Eyebrow>Cómo trabajamos</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">Asegurarte es fácil</h2>
-            <p className="mt-4 text-navy-600">Tres pasos y un asesor humano de principio a fin.</p>
+            <Eyebrow>{h['home.process'].eyebrow}</Eyebrow>
+            <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">{h['home.process'].title}</h2>
+            <p className="mt-4 text-navy-600">{h['home.process'].intro}</p>
             <div className="mt-8 space-y-6">
               {copy.processSteps.map((step, i) => {
                 const Icon = STEP_ICONS[i] ?? ShieldStep
@@ -329,10 +327,8 @@ export default async function HomePage() {
             <div className="relative grid items-center gap-6 md:grid-cols-2">
               <ImagePlaceholder src={images.finalCta} showLabel={false} rounded="rounded-none" className="h-full min-h-[220px] w-full" />
               <div className="p-8 text-white sm:p-12">
-                <h2 className="text-3xl font-bold sm:text-4xl">Protege lo que más importa</h2>
-                <p className="mt-3 text-white/70">
-                  Cuéntanos qué necesitas asegurar y un asesor te contacta con la mejor alternativa.
-                </p>
+                <h2 className="text-3xl font-bold sm:text-4xl">{h['home.finalCta'].title}</h2>
+                <p className="mt-3 text-white/70">{h['home.finalCta'].intro}</p>
                 <Link href="/cotizar" className="btn-accent mt-6">
                   Empezar ahora <ArrowRight className="h-4 w-4" />
                 </Link>

@@ -5,10 +5,12 @@ import {
   getSiteImages,
   getSitePartners,
   getSiteChrome,
+  getSiteHeadings,
   getContentMap,
   CONTENT_KEYS,
   PHOTO_SLOTS,
   PHOTO_SLOT_LABELS,
+  SECTION_HEADINGS,
 } from '@/features/cms/services/content'
 import { InstitutionalForm } from '@/features/cms/components/institutional-form'
 import { PhilosophyForm } from '@/features/cms/components/philosophy-form'
@@ -19,19 +21,29 @@ import { PartnersForm } from '@/features/cms/components/partners-form'
 import { MenusForm } from '@/features/cms/components/menus-form'
 import { FooterForm } from '@/features/cms/components/footer-form'
 import { HomeListsForm } from '@/features/cms/components/home-lists-form'
+import { HeadingsForm } from '@/features/cms/components/headings-form'
 
 export default async function ContenidoPage() {
   const ctx = await getPortalContext()
   if (!ctx) redirect('/login')
   if (!canEditContent(ctx.role)) redirect('/portal')
 
-  const [copy, images, partners, chrome, map] = await Promise.all([
+  const [copy, images, partners, chrome, headings, map] = await Promise.all([
     getSiteCopy(ctx.tenant.id),
     getSiteImages(ctx.tenant.id),
     getSitePartners(ctx.tenant.id),
     getSiteChrome(ctx.tenant.id),
+    getSiteHeadings(ctx.tenant.id),
     getContentMap(ctx.tenant.id),
   ])
+
+  const headingItems = SECTION_HEADINGS.map((s) => ({
+    id: s.id,
+    label: s.label,
+    group: s.group,
+    fields: [...s.fields],
+    value: headings[s.id],
+  }))
 
   return (
     <div className="mx-auto max-w-3xl space-y-10">
@@ -82,6 +94,10 @@ export default async function ContenidoPage() {
 
       <Section title="Aliados" hint="Aseguradoras aliadas: nombre, logo, orden y estilo. Aparecen en la página de Aliados y en el carrusel de la home.">
         <PartnersForm partners={partners} count={copy.partnersCount} />
+      </Section>
+
+      <Section title="Encabezados de secciones" hint="Antetítulos, títulos e introducciones de cada sección de la home y de Nosotros.">
+        <HeadingsForm sections={headingItems} />
       </Section>
 
       <Section title="Home — listas" hint="Puntos de Nosotros, estadísticas, pasos del proceso y equipo que se muestran en la home.">

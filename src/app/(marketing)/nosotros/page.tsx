@@ -6,13 +6,17 @@ import { PageHero } from '@/shared/components/page-hero'
 import { ImagePlaceholder } from '@/shared/components/image-placeholder'
 import { WhatsAppButton } from '@/shared/components/whatsapp-button'
 import { getActiveTenant } from '@/shared/lib/tenant'
-import { getSiteCopy, getSiteImages } from '@/features/cms/services/content'
+import { getSiteCopy, getSiteImages, getSiteHeadings } from '@/features/cms/services/content'
 
 export const metadata: Metadata = { title: 'Nosotros' }
 
 export default async function NosotrosPage() {
   const tenant = await getActiveTenant()
-  const [copy, images] = await Promise.all([getSiteCopy(tenant.id), getSiteImages(tenant.id)])
+  const [copy, images, h] = await Promise.all([
+    getSiteCopy(tenant.id),
+    getSiteImages(tenant.id),
+    getSiteHeadings(tenant.id),
+  ])
   const { company } = copy
 
   return (
@@ -28,9 +32,9 @@ export default async function NosotrosPage() {
       <Section className="pt-12 sm:pt-16">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>Nuestra promesa</Eyebrow>
+            <Eyebrow>{h['about.promesa'].eyebrow}</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">
-              Más que seguros, respaldo en cada paso.
+              {h['about.promesa'].title}
             </h2>
           </div>
           <div className="mx-auto mt-6 max-w-3xl space-y-4 text-navy-600">
@@ -57,9 +61,9 @@ export default async function NosotrosPage() {
         <Container className="mt-16 grid items-center gap-12 lg:grid-cols-2">
           <ImagePlaceholder src={images.about} className="aspect-[4/3] w-full" />
           <div>
-            <Eyebrow>Nuestra esencia</Eyebrow>
+            <Eyebrow>{h['about.esencia'].eyebrow}</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">
-              Asesoría transparente, del primer día al siniestro.
+              {h['about.esencia'].title}
             </h2>
             <p className="mt-4 text-navy-600">{company.mision}</p>
             <ul className="mt-6 space-y-3">
@@ -85,10 +89,10 @@ export default async function NosotrosPage() {
         <Container className="mt-14 border-t border-steel pt-12">
           <div className="mx-auto max-w-4xl text-center">
             <h3 className="text-2xl font-bold text-navy-900 sm:text-3xl">
-              Entendemos. Asesoramos. Protegemos.
+              {h['about.entendemos'].title}
             </h3>
             <p className="mt-3 text-lg font-medium text-navy-700">
-              No creemos en soluciones iguales para todos.
+              {h['about.entendemos'].intro}
             </p>
           </div>
           <div className="mx-auto mt-8 grid max-w-4xl gap-6 text-navy-600 md:grid-cols-2">
@@ -133,9 +137,9 @@ export default async function NosotrosPage() {
       <Section>
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>Filosofía</Eyebrow>
+            <Eyebrow>{h['about.filosofia'].eyebrow}</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">
-              Transparencia y compromiso en cada póliza
+              {h['about.filosofia'].title}
             </h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

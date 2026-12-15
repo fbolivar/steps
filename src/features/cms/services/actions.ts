@@ -4,7 +4,12 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { getPortalContext, canEditContent } from '@/features/auth/services/session'
-import { CONTENT_KEYS, PHOTO_SLOTS, type PhotoSlot } from '@/features/cms/services/content'
+import {
+  CONTENT_KEYS,
+  PHOTO_SLOTS,
+  SECTION_HEADINGS,
+  type PhotoSlot,
+} from '@/features/cms/services/content'
 import { SEGMENTS, type SegmentSlug } from '@/shared/constants/site'
 import type { Json } from '@/lib/supabase/database.types'
 
@@ -400,6 +405,29 @@ const HomeTextsSchema = z.object({
     .min(1)
     .max(12),
 })
+
+// --- Encabezados de secciones -------------------------------------------
+
+export async function saveHeadingsAction(_prev: CmsState, formData: FormData): Promise<CmsState> {
+  const out: Record<string, Record<string, string>> = {}
+
+  for (const s of SECTION_HEADINGS) {
+    const entry: Record<string, string> = {}
+    for (const field of s.fields) {
+      const raw = String(formData.get(`${s.id}__${field}`) ?? '').trim()
+      if (field === 'title' && !raw) {
+        return { error: `El título de «${s.label}» no puede estar vacío.` }
+      }
+      if (raw.length > 300) {
+        return { error: `Un texto de «${s.label}» es demasiado largo.` }
+      }
+      if (raw) entry[field] = raw
+    }
+    if (Object.keys(entry).length) out[s.id] = entry
+  }
+
+  return saveKeys([{ key: CONTENT_KEYS.sections, value: out as Json }])
+}
 
 export async function saveHomeTextsAction(_prev: CmsState, formData: FormData): Promise<CmsState> {
   const bullets = formData.getAll('bullet').map(String)

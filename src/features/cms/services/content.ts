@@ -113,6 +113,7 @@ export const CONTENT_KEYS = {
   footerTagline: 'footer.tagline',
   legalLine: 'footer.legal',
   social: 'footer.social',
+  sections: 'sections.headings',
 } as const
 
 function asString(value: unknown, fallback: string): string {
@@ -260,6 +261,69 @@ export const getSitePartners = cache(async (tenantId: string): Promise<Partner[]
   const map = await getContentMap(tenantId)
   return asPartners(map[CONTENT_KEYS.partners], [...PARTNERS])
 })
+
+// --- Encabezados de secciones (eyebrow + título + intro) -----------------
+
+export type HeadingField = 'eyebrow' | 'title' | 'intro'
+export type SectionHeading = { eyebrow: string; title: string; intro: string }
+
+/**
+ * Catálogo de encabezados de sección editables. Cada entrada declara qué campos
+ * se muestran en el CMS (`fields`) y su texto por defecto. El sitio lee los
+ * valores por `id`; si no hay override, usa el default del código.
+ */
+export const SECTION_HEADINGS = [
+  // Home
+  { id: 'home.hero', label: 'Home · Hero', group: 'Home', fields: ['title'] as HeadingField[],
+    default: { eyebrow: '', title: 'Protección para ti, siempre.', intro: '' } },
+  { id: 'home.stats', label: 'Home · Franja de servicio', group: 'Home', fields: ['title'] as HeadingField[],
+    default: { eyebrow: '', title: 'Servicio excepcional, compromiso inquebrantable, siempre para ti.', intro: '' } },
+  { id: 'home.about', label: 'Home · Nosotros', group: 'Home', fields: ['eyebrow', 'title'] as HeadingField[],
+    default: { eyebrow: 'Nosotros', title: 'Porque tu tranquilidad importa', intro: '' } },
+  { id: 'home.segments', label: 'Home · Segmentos', group: 'Home', fields: ['eyebrow', 'title', 'intro'] as HeadingField[],
+    default: { eyebrow: 'Para quién aseguramos', title: 'Soluciones para cada necesidad', intro: 'Personas, empresas y grupos: elige por dónde empezar.' } },
+  { id: 'home.services', label: 'Home · Seguros destacados', group: 'Home', fields: ['eyebrow', 'title'] as HeadingField[],
+    default: { eyebrow: 'Seguros destacados', title: 'Seguros confiables, cuando los necesites', intro: '' } },
+  { id: 'home.testimonials', label: 'Home · Testimonios', group: 'Home', fields: ['eyebrow', 'title', 'intro'] as HeadingField[],
+    default: { eyebrow: 'Testimonios', title: 'Vidas protegidas, clientes felices', intro: 'La confianza de quienes protegemos es nuestro mejor respaldo.' } },
+  { id: 'home.partnersStrip', label: 'Home · Franja de aliados', group: 'Home', fields: ['title'] as HeadingField[],
+    default: { eyebrow: '', title: 'Nuestros aliados aseguradores', intro: '' } },
+  { id: 'home.team', label: 'Home · Equipo', group: 'Home', fields: ['eyebrow', 'title'] as HeadingField[],
+    default: { eyebrow: 'Nuestro equipo', title: 'Asesoría profesional, trato cercano', intro: '' } },
+  { id: 'home.process', label: 'Home · Cómo trabajamos', group: 'Home', fields: ['eyebrow', 'title', 'intro'] as HeadingField[],
+    default: { eyebrow: 'Cómo trabajamos', title: 'Asegurarte es fácil', intro: 'Tres pasos y un asesor humano de principio a fin.' } },
+  { id: 'home.finalCta', label: 'Home · CTA final', group: 'Home', fields: ['title', 'intro'] as HeadingField[],
+    default: { eyebrow: '', title: 'Protege lo que más importa', intro: 'Cuéntanos qué necesitas asegurar y un asesor te contacta con la mejor alternativa.' } },
+  // Nosotros
+  { id: 'about.promesa', label: 'Nosotros · Promesa', group: 'Nosotros', fields: ['eyebrow', 'title'] as HeadingField[],
+    default: { eyebrow: 'Nuestra promesa', title: 'Más que seguros, respaldo en cada paso.', intro: '' } },
+  { id: 'about.esencia', label: 'Nosotros · Esencia', group: 'Nosotros', fields: ['eyebrow', 'title'] as HeadingField[],
+    default: { eyebrow: 'Nuestra esencia', title: 'Asesoría transparente, del primer día al siniestro.', intro: '' } },
+  { id: 'about.entendemos', label: 'Nosotros · Entendemos', group: 'Nosotros', fields: ['title', 'intro'] as HeadingField[],
+    default: { eyebrow: '', title: 'Entendemos. Asesoramos. Protegemos.', intro: 'No creemos en soluciones iguales para todos.' } },
+  { id: 'about.filosofia', label: 'Nosotros · Filosofía', group: 'Nosotros', fields: ['eyebrow', 'title'] as HeadingField[],
+    default: { eyebrow: 'Filosofía', title: 'Transparencia y compromiso en cada póliza', intro: '' } },
+] as const
+
+export type SectionId = (typeof SECTION_HEADINGS)[number]['id']
+
+/** Encabezados resueltos (override sobre default), indexados por id. */
+export const getSiteHeadings = cache(
+  async (tenantId: string): Promise<Record<SectionId, SectionHeading>> => {
+    const map = await getContentMap(tenantId)
+    const override = (map[CONTENT_KEYS.sections] ?? {}) as Record<string, Partial<SectionHeading>>
+    const out = {} as Record<SectionId, SectionHeading>
+    for (const s of SECTION_HEADINGS) {
+      const o = override[s.id] ?? {}
+      out[s.id] = {
+        eyebrow: asString(o.eyebrow, s.default.eyebrow),
+        title: asString(o.title, s.default.title),
+        intro: asString(o.intro, s.default.intro),
+      }
+    }
+    return out
+  }
+)
 
 /** Menús, pie y redes resueltos para el header y el footer. */
 export const getSiteChrome = cache(async (tenantId: string): Promise<SiteChrome> => {
