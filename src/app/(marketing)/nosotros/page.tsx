@@ -81,6 +81,33 @@ export default async function NosotrosPage() {
             </div>
           </div>
         </Container>
+
+        {/* Entendemos. Asesoramos. Protegemos. */}
+        <Container className="mt-14 border-t border-steel pt-12">
+          <div className="mx-auto max-w-4xl text-center">
+            <h3 className="text-2xl font-bold text-navy-900 sm:text-3xl">
+              Entendemos. Asesoramos. Protegemos.
+            </h3>
+            <p className="mt-3 text-lg font-medium text-navy-700">
+              No creemos en soluciones iguales para todos.
+            </p>
+          </div>
+          <div className="mx-auto mt-8 grid max-w-4xl gap-6 text-navy-600 md:grid-cols-2">
+            <p>
+              Analizamos las necesidades de cada persona y cada empresa para diseñar
+              programas de seguros que combinen protección, eficiencia y respaldo,
+              buscando siempre las mejores alternativas disponibles en el mercado.
+            </p>
+            <p>
+              Nuestro trabajo no termina cuando se emite una póliza. Acompañamos a
+              nuestros clientes durante toda su vigencia y, especialmente, cuando llega
+              el momento de utilizarla.
+            </p>
+          </div>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-lg font-semibold text-navy-900">
+            Porque una póliza importa. Pero el respaldo detrás de ella importa aún más.
+          </p>
+        </Container>
       </Section>
 
       {/* Misión / Visión */}
