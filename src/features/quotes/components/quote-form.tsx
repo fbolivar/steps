@@ -95,7 +95,7 @@ export function QuoteForm({
           <div className="space-y-6">
             <div>
               <span className="mb-2 block text-sm font-medium text-navy-900">¿Para quién es el seguro?</span>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 {(['personas', 'empresas', 'colectivos'] as const).map((seg) => (
                   <button
                     type="button"
@@ -104,7 +104,7 @@ export function QuoteForm({
                       setSegment(seg)
                       setLineSlug('')
                     }}
-                    className={`rounded-xl border px-4 py-3 text-sm font-semibold capitalize transition-colors ${
+                    className={`rounded-xl border px-2 py-3 text-sm font-semibold capitalize transition-colors sm:px-4 ${
                       segment === seg
                         ? 'border-brand-accent bg-brand-accent/10 text-brand-accent'
                         : 'border-steel text-navy-600 hover:border-brand-accent/50'
