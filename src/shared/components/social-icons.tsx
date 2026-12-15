@@ -2,6 +2,8 @@
  * Íconos sociales (SVG inline, currentColor). lucide-react retiró los íconos de
  * marca en versiones recientes, así que los definimos aquí.
  */
+import type { ReactElement } from 'react'
+
 type Props = { className?: string }
 
 export function FacebookIcon({ className }: Props) {
@@ -30,12 +32,56 @@ export function LinkedinIcon({ className }: Props) {
   )
 }
 
-export function SocialRow({ className, iconClass = 'h-4 w-4' }: { className?: string; iconClass?: string }) {
+export type SocialLinks = { facebook?: string; instagram?: string; linkedin?: string }
+
+/**
+ * Fila de íconos sociales. Si se pasan `links`, solo se muestran los íconos con
+ * URL y quedan como enlaces (abren en pestaña nueva). Sin `links`, se muestran
+ * los tres íconos sin enlazar (uso decorativo, p. ej. tarjetas de equipo).
+ */
+export function SocialRow({
+  className,
+  iconClass = 'h-4 w-4',
+  links,
+}: {
+  className?: string
+  iconClass?: string
+  links?: SocialLinks
+}) {
+  const items: { key: string; url?: string; Icon: (p: Props) => ReactElement; label: string }[] = [
+    { key: 'facebook', url: links?.facebook, Icon: FacebookIcon, label: 'Facebook' },
+    { key: 'instagram', url: links?.instagram, Icon: InstagramIcon, label: 'Instagram' },
+    { key: 'linkedin', url: links?.linkedin, Icon: LinkedinIcon, label: 'LinkedIn' },
+  ]
+
+  // Modo decorativo (sin enlaces): se muestran los tres íconos como antes.
+  if (!links) {
+    return (
+      <div className={className}>
+        {items.map(({ key, Icon }) => (
+          <Icon key={key} className={iconClass} />
+        ))}
+      </div>
+    )
+  }
+
+  const visible = items.filter((i) => i.url)
+  if (!visible.length) return null
+
   return (
     <div className={className}>
-      <FacebookIcon className={iconClass} />
-      <InstagramIcon className={iconClass} />
-      <LinkedinIcon className={iconClass} />
+      {visible.map(({ key, url, Icon, label }) => (
+        <a
+          key={key}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          className="transition-colors hover:text-brand-soft"
+        >
+          <Icon className={iconClass} />
+        </a>
+      ))}
     </div>
   )
 }

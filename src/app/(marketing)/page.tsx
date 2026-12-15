@@ -21,17 +21,17 @@ import { TeamAvatar } from '@/features/site/components/team-avatar'
 import { FootprintWatermark } from '@/shared/components/brand-frame'
 import { FootprintTrail } from '@/shared/components/footprint-trail'
 import { photo } from '@/shared/lib/photos'
-import { ABOUT_BULLETS, TRUST_STATS, PROCESS_STEPS, TEAM } from '@/shared/constants/site'
-import { getSiteCopy, getSiteImages } from '@/features/cms/services/content'
+import { getSiteCopy, getSiteImages, getSitePartners } from '@/features/cms/services/content'
 
 const STEP_ICONS = [FileText, Settings2, ShieldStep]
 
 export default async function HomePage() {
   const tenant = await getActiveTenant()
-  const [personas, copy, images] = await Promise.all([
+  const [personas, copy, images, partners] = await Promise.all([
     getInsuranceLines(tenant.id, 'personas'),
     getSiteCopy(tenant.id),
     getSiteImages(tenant.id),
+    getSitePartners(tenant.id),
   ])
   const services = personas.slice(0, 4)
 
@@ -78,7 +78,7 @@ export default async function HomePage() {
             Servicio excepcional, compromiso inquebrantable, siempre para ti.
           </h2>
           <dl className="grid grid-cols-3 gap-6">
-            {TRUST_STATS.map((s) => (
+            {copy.stats.map((s) => (
               <div key={s.label}>
                 <dt className="font-display text-4xl text-brand-accent sm:text-5xl">{s.value}</dt>
                 <dd className="mt-1 text-xs text-navy-600">{s.label}</dd>
@@ -97,7 +97,7 @@ export default async function HomePage() {
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">Porque tu tranquilidad importa</h2>
             <p className="mt-4 text-navy-600">{copy.company.vision}</p>
             <ul className="mt-6 space-y-3">
-              {ABOUT_BULLETS.map((b) => (
+              {copy.aboutBullets.map((b) => (
                 <li key={b} className="flex items-center gap-3 text-navy-700">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-accent/15 text-brand-accent">
                     <Check className="h-4 w-4" />
@@ -226,7 +226,7 @@ export default async function HomePage() {
           </Container>
           {/* A ancho completo: el carrusel se ve mejor sin los márgenes del contenedor. */}
           <div className="mt-6">
-            <PartnersMarquee />
+            <PartnersMarquee partners={partners} />
           </div>
           <Container className="mt-6 text-center">
             <Link
@@ -247,8 +247,8 @@ export default async function HomePage() {
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">Asesoría profesional, trato cercano</h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM.map((m, i) => (
-              <div key={m.name} className="card-soft overflow-hidden text-center">
+            {copy.team.map((m, i) => (
+              <div key={`${m.name}-${i}`} className="card-soft overflow-hidden text-center">
                 <TeamAvatar member={m} index={i} />
                 <div className="p-4">
                   <p className="font-semibold text-navy-900">{m.name}</p>
@@ -281,10 +281,10 @@ export default async function HomePage() {
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">Asegurarte es fácil</h2>
             <p className="mt-4 text-navy-600">Tres pasos y un asesor humano de principio a fin.</p>
             <div className="mt-8 space-y-6">
-              {PROCESS_STEPS.map((step, i) => {
-                const Icon = STEP_ICONS[i]
+              {copy.processSteps.map((step, i) => {
+                const Icon = STEP_ICONS[i] ?? ShieldStep
                 return (
-                  <div key={step.title} className="flex gap-4">
+                  <div key={`${step.title}-${i}`} className="flex gap-4">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-accent/10 text-brand-accent">
                       <Icon className="h-5 w-5" />
                     </span>

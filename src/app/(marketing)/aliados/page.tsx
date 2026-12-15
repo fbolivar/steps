@@ -1,16 +1,18 @@
 import type { Metadata } from 'next'
 import { Container, Section } from '@/shared/components/layout-primitives'
 import { PageHero } from '@/shared/components/page-hero'
-import { PARTNERS } from '@/shared/constants/site'
 import { PartnerLogo } from '@/features/site/components/partner-logo'
 import { getActiveTenant } from '@/shared/lib/tenant'
-import { getSiteImages } from '@/features/cms/services/content'
+import { getSiteImages, getSitePartners } from '@/features/cms/services/content'
 
 export const metadata: Metadata = { title: 'Aliados' }
 
 export default async function AliadosPage() {
   const tenant = await getActiveTenant()
-  const images = await getSiteImages(tenant.id)
+  const [images, partners] = await Promise.all([
+    getSiteImages(tenant.id),
+    getSitePartners(tenant.id),
+  ])
 
   return (
     <>
@@ -24,9 +26,9 @@ export default async function AliadosPage() {
       <Section>
         <Container>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {PARTNERS.map((p) => (
+            {partners.map((p, i) => (
               <div
-                key={p.logo}
+                key={p.logo ?? `${p.name}-${i}`}
                 className="card-soft flex min-h-[136px] items-center justify-center p-5 text-center transition-colors hover:border-brand-accent/40"
               >
                 <PartnerLogo partner={p} baseHeight={48} />

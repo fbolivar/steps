@@ -3,6 +3,8 @@ import { getPortalContext, canEditContent } from '@/features/auth/services/sessi
 import {
   getSiteCopy,
   getSiteImages,
+  getSitePartners,
+  getSiteChrome,
   getContentMap,
   CONTENT_KEYS,
   PHOTO_SLOTS,
@@ -13,15 +15,21 @@ import { PhilosophyForm } from '@/features/cms/components/philosophy-form'
 import { SegmentsForm } from '@/features/cms/components/segments-form'
 import { ContactAreasForm } from '@/features/cms/components/contact-areas-form'
 import { ImageSlotForm } from '@/features/cms/components/image-slot-form'
+import { PartnersForm } from '@/features/cms/components/partners-form'
+import { MenusForm } from '@/features/cms/components/menus-form'
+import { FooterForm } from '@/features/cms/components/footer-form'
+import { HomeListsForm } from '@/features/cms/components/home-lists-form'
 
 export default async function ContenidoPage() {
   const ctx = await getPortalContext()
   if (!ctx) redirect('/login')
   if (!canEditContent(ctx.role)) redirect('/portal')
 
-  const [copy, images, map] = await Promise.all([
+  const [copy, images, partners, chrome, map] = await Promise.all([
     getSiteCopy(ctx.tenant.id),
     getSiteImages(ctx.tenant.id),
+    getSitePartners(ctx.tenant.id),
+    getSiteChrome(ctx.tenant.id),
     getContentMap(ctx.tenant.id),
   ])
 
@@ -70,6 +78,27 @@ export default async function ContenidoPage() {
             />
           ))}
         </div>
+      </Section>
+
+      <Section title="Aliados" hint="Aseguradoras aliadas: nombre, logo, orden y estilo. Aparecen en la página de Aliados y en el carrusel de la home.">
+        <PartnersForm partners={partners} />
+      </Section>
+
+      <Section title="Home — listas" hint="Puntos de Nosotros, estadísticas, pasos del proceso y equipo que se muestran en la home.">
+        <HomeListsForm
+          aboutBullets={copy.aboutBullets}
+          stats={copy.stats}
+          processSteps={copy.processSteps}
+          team={copy.team}
+        />
+      </Section>
+
+      <Section title="Menús" hint="Enlaces del menú superior y de la sección Seguros del pie. Las rutas deben empezar por «/».">
+        <MenusForm nav={chrome.navLinks} services={chrome.footerServices} />
+      </Section>
+
+      <Section title="Pie: redes y legal" hint="Redes sociales, lema del pie y línea legal.">
+        <FooterForm social={chrome.social} footerTagline={chrome.footerTagline} legal={chrome.legalLine} />
       </Section>
     </div>
   )

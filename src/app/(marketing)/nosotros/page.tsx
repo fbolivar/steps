@@ -5,7 +5,6 @@ import { Container, Section, Eyebrow } from '@/shared/components/layout-primitiv
 import { PageHero } from '@/shared/components/page-hero'
 import { ImagePlaceholder } from '@/shared/components/image-placeholder'
 import { WhatsAppButton } from '@/shared/components/whatsapp-button'
-import { ABOUT_BULLETS } from '@/shared/constants/site'
 import { getActiveTenant } from '@/shared/lib/tenant'
 import { getSiteCopy, getSiteImages } from '@/features/cms/services/content'
 
@@ -13,7 +12,8 @@ export const metadata: Metadata = { title: 'Nosotros' }
 
 export default async function NosotrosPage() {
   const tenant = await getActiveTenant()
-  const [{ company }, images] = await Promise.all([getSiteCopy(tenant.id), getSiteImages(tenant.id)])
+  const [copy, images] = await Promise.all([getSiteCopy(tenant.id), getSiteImages(tenant.id)])
+  const { company } = copy
 
   return (
     <>
@@ -63,7 +63,7 @@ export default async function NosotrosPage() {
             </h2>
             <p className="mt-4 text-navy-600">{company.mision}</p>
             <ul className="mt-6 space-y-3">
-              {ABOUT_BULLETS.map((b) => (
+              {copy.aboutBullets.map((b) => (
                 <li key={b} className="flex items-center gap-3 text-navy-700">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-accent/15 text-brand-accent">
                     <Check className="h-4 w-4" />

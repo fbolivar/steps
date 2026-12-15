@@ -2,21 +2,28 @@ import Link from 'next/link'
 import { MapPin, Mail, Phone, ArrowRight } from 'lucide-react'
 import { Logo } from './logo'
 import { Container } from './layout-primitives'
-import { SocialRow } from './social-icons'
+import { SocialRow, type SocialLinks } from './social-icons'
 import { FootprintWatermark } from './brand-frame'
-import { FEATURES, NAV_LINKS } from '@/shared/constants/site'
+import { FEATURES } from '@/shared/constants/site'
 import type { Tenant } from '@/shared/lib/tenant'
 
-const FOOTER_SERVICES = [
-  { label: 'Vida', href: '/seguros/personas/vida' },
-  { label: 'Salud', href: '/seguros/personas/salud' },
-  { label: 'Autos', href: '/seguros/personas/auto' },
-  { label: 'Hogar', href: '/seguros/personas/hogar' },
-  { label: 'Empresas', href: '/seguros/empresas' },
-  { label: 'Colectivos', href: '/seguros/colectivos' },
-]
+type NavLink = { href: string; label: string }
 
-export function Footer({ tenant }: { tenant: Tenant }) {
+export function Footer({
+  tenant,
+  navLinks,
+  services,
+  tagline,
+  legal,
+  social,
+}: {
+  tenant: Tenant
+  navLinks: NavLink[]
+  services: NavLink[]
+  tagline: string
+  legal: string
+  social: SocialLinks
+}) {
   const year = 2026
 
   return (
@@ -29,9 +36,7 @@ export function Footer({ tenant }: { tenant: Tenant }) {
           <p className="mt-5 max-w-xs font-display text-lg uppercase tracking-display text-brand-soft">
             Cada paso deja una huella, nosotros la protegemos
           </p>
-          <p className="mt-3 max-w-xs text-sm text-white/55">
-            Tranquilidad y protección con soluciones de seguros a la medida de personas, familias y empresas.
-          </p>
+          <p className="mt-3 max-w-xs text-sm text-white/55">{tagline}</p>
           <form className="mt-5 flex max-w-xs items-center overflow-hidden rounded-full bg-white/10 ring-1 ring-white/15">
             <input
               type="email"
@@ -51,7 +56,7 @@ export function Footer({ tenant }: { tenant: Tenant }) {
         <div>
           <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-white">Navegación</h4>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {NAV_LINKS.map((l) => (
+            {navLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="text-white/60 hover:text-brand-soft">
                   {l.label}
@@ -71,7 +76,7 @@ export function Footer({ tenant }: { tenant: Tenant }) {
         <div>
           <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-white">Seguros</h4>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {FOOTER_SERVICES.map((s) => (
+            {services.map((s) => (
               <li key={s.href}>
                 <Link href={s.href} className="text-white/60 hover:text-brand-soft">
                   {s.label}
@@ -103,7 +108,7 @@ export function Footer({ tenant }: { tenant: Tenant }) {
               </li>
             )}
           </ul>
-          <SocialRow className="mt-4 flex gap-3" iconClass="h-4 w-4" />
+          <SocialRow className="mt-4 flex gap-3" iconClass="h-4 w-4" links={social} />
         </div>
       </Container>
 
@@ -117,7 +122,7 @@ export function Footer({ tenant }: { tenant: Tenant }) {
             <Link href="/legal/tratamiento-de-datos" className="hover:text-brand-soft">
               Tratamiento de datos
             </Link>
-            <span>Vigilada Superintendencia Financiera de Colombia</span>
+            <span>{legal}</span>
           </div>
         </Container>
       </div>

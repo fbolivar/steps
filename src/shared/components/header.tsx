@@ -5,8 +5,8 @@ import Link from 'next/link'
 import { Menu, X, MapPin, Mail, Phone, ArrowRight, LockKeyhole } from 'lucide-react'
 import { Logo } from './logo'
 import { Container } from './layout-primitives'
-import { SocialRow } from './social-icons'
-import { FEATURES, NAV_LINKS } from '@/shared/constants/site'
+import { SocialRow, type SocialLinks } from './social-icons'
+import { FEATURES } from '@/shared/constants/site'
 import type { Tenant } from '@/shared/lib/tenant'
 
 type HeaderTenant = Pick<
@@ -14,7 +14,17 @@ type HeaderTenant = Pick<
   'nombre_comercial' | 'logo_url' | 'slug' | 'whatsapp_number' | 'contact_email' | 'address'
 >
 
-export function Header({ tenant }: { tenant: HeaderTenant }) {
+type NavLink = { href: string; label: string }
+
+export function Header({
+  tenant,
+  navLinks,
+  social,
+}: {
+  tenant: HeaderTenant
+  navLinks: NavLink[]
+  social: SocialLinks
+}) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -59,7 +69,7 @@ export function Header({ tenant }: { tenant: HeaderTenant }) {
                 <span aria-hidden="true" className="h-3 w-px bg-white/20" />
               </>
             )}
-            <SocialRow className="flex items-center gap-3" iconClass="h-3.5 w-3.5" />
+            <SocialRow className="flex items-center gap-3" iconClass="h-3.5 w-3.5" links={social} />
           </div>
         </Container>
       </div>
@@ -70,7 +80,7 @@ export function Header({ tenant }: { tenant: HeaderTenant }) {
           <Logo tenant={tenant} />
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
-            {NAV_LINKS.map((l) => (
+            {navLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
@@ -101,7 +111,7 @@ export function Header({ tenant }: { tenant: HeaderTenant }) {
         {open && (
           <div className="border-t border-steel bg-white md:hidden">
             <Container className="flex flex-col gap-1 py-4">
-              {NAV_LINKS.map((l) => (
+              {navLinks.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}

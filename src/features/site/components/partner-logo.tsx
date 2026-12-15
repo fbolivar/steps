@@ -56,10 +56,12 @@ export function PartnerLogo({
     return <span className={cn('font-semibold text-navy-600', className)}>{partner.name}</span>
   }
 
+  const src = partner.logo.startsWith('http') ? partner.logo : `/logos/${partner.logo}`
+
   const img = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/logos/${partner.logo}`}
+      src={src}
       alt={partner.name}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"

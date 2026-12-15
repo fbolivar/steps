@@ -9,12 +9,14 @@ import { SEGMENTS, type SegmentSlug } from '@/shared/constants/site'
 import type { Json } from '@/lib/supabase/database.types'
 
 export type CmsState = { ok?: boolean; error?: string }
+export type UploadState = { ok?: boolean; error?: string; url?: string }
 
 /** Rutas públicas que dependen del contenido editable (para refrescarlas). */
 const PUBLIC_PATHS = [
   '/',
   '/nosotros',
   '/contacto',
+  '/aliados',
   '/seguros/personas',
   '/seguros/empresas',
   '/seguros/colectivos',
@@ -40,11 +42,14 @@ async function saveKeys(entries: { key: string; value: Json }[]): Promise<CmsSta
     .upsert(rows as never, { onConflict: 'tenant_id,key' })
   if (error) return { error: 'No se pudo guardar. Inténtalo de nuevo.' }
 
-  for (const p of PUBLIC_PATHS) revalidatePath(p)
+  revalidatePublic()
   return { ok: true }
 }
 
 function revalidatePublic() {
+  // El header y el pie viven en el layout de marketing: revalidar el layout
+  // refresca ese "cromo" en todas las páginas, no solo en las listadas abajo.
+  revalidatePath('/', 'layout')
   for (const p of PUBLIC_PATHS) revalidatePath(p)
 }
 
@@ -211,4 +216,209 @@ export async function resetImageAction(_prev: CmsState, formData: FormData): Pro
 
   revalidatePublic()
   return { ok: true }
+}
+
+// --- Aliados: lista de aseguradoras + subida de logos --------------------
+
+const PartnersSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1, 'Cada aliado necesita un nombre.').max(80),
+        logo: z.string().trim().max(400).optional(),
+        ratio: z.number().positive().max(20).optional(),
+        dark: z.boolean(),
+      })
+    )
+    .max(60),
+})
+
+export async function savePartnersAction(_prev: CmsState, formData: FormData): Promise<CmsState> {
+  const names = formData.getAll('name').map(String)
+  const logos = formData.getAll('logo').map(String)
+  const ratios = formData.getAll('ratio').map(String)
+  const darks = formData.getAll('dark').map(String)
+
+  const items = names.map((name, i) => {
+    const ratioNum = Number(ratios[i])
+    return {
+      name,
+      logo: logos[i]?.trim() || undefined,
+      ratio: Number.isFinite(ratioNum) && ratioNum > 0 ? ratioNum : undefined,
+      dark: darks[i] === '1',
+    }
+  })
+
+  const parsed = PartnersSchema.safeParse({ items })
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Datos inválidos.' }
+
+  // Normaliza para el JSON: sin claves undefined.
+  const clean = parsed.data.items.map((p) => ({
+    name: p.name,
+    ...(p.logo ? { logo: p.logo } : {}),
+    ...(p.ratio ? { ratio: p.ratio } : {}),
+    ...(p.dark ? { dark: true } : {}),
+  }))
+
+  return saveKeys([{ key: CONTENT_KEYS.partners, value: clean as Json }])
+}
+
+/** Sube el logo de un aliado y devuelve su URL pública (llamada imperativa). */
+export async function uploadPartnerLogoAction(formData: FormData): Promise<UploadState> {
+  const ctx = await getPortalContext()
+  if (!ctx) return { error: 'Tu sesión expiró. Vuelve a iniciar sesión.' }
+  if (!canEditContent(ctx.role)) return { error: 'No tienes permiso para editar el contenido.' }
+
+  const file = formData.get('file')
+  if (!(file instanceof File) || file.size === 0) return { error: 'Selecciona un archivo.' }
+  if (file.size > MAX_BYTES) return { error: 'El logo supera el máximo de 5 MB.' }
+
+  const ext = EXT_BY_TYPE[file.type]
+  if (!ext) return { error: 'Formato no permitido. Usa PNG, JPG, WEBP, GIF o AVIF.' }
+
+  const supabase = await createClient()
+  const path = `${ctx.tenant.id}/partners/logo-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
+
+  const { error: upErr } = await supabase.storage
+    .from(BUCKET)
+    .upload(path, file, { contentType: file.type, upsert: false })
+  if (upErr) return { error: 'No se pudo subir el logo. Inténtalo de nuevo.' }
+
+  const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path)
+  return { ok: true, url: pub.publicUrl }
+}
+
+// --- Menús: navegación superior + enlaces del pie ------------------------
+
+const LinkSchema = z.object({
+  label: z.string().trim().min(1, 'Cada enlace necesita un texto.').max(40),
+  href: z
+    .string()
+    .trim()
+    .min(1, 'Cada enlace necesita una ruta.')
+    .max(200)
+    .refine((h) => h.startsWith('/'), 'Las rutas deben empezar por "/" (enlaces internos del sitio).'),
+})
+
+const MenusSchema = z.object({
+  nav: z.array(LinkSchema).min(1, 'Deja al menos un enlace en el menú.').max(12),
+  services: z.array(LinkSchema).min(1, 'Deja al menos un enlace de seguros.').max(12),
+})
+
+export async function saveMenusAction(_prev: CmsState, formData: FormData): Promise<CmsState> {
+  const navLabels = formData.getAll('navLabel').map(String)
+  const navHrefs = formData.getAll('navHref').map(String)
+  const svcLabels = formData.getAll('svcLabel').map(String)
+  const svcHrefs = formData.getAll('svcHref').map(String)
+
+  const nav = navLabels.map((label, i) => ({ label, href: navHrefs[i] ?? '' }))
+  const services = svcLabels.map((label, i) => ({ label, href: svcHrefs[i] ?? '' }))
+
+  const parsed = MenusSchema.safeParse({ nav, services })
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Datos inválidos.' }
+
+  return saveKeys([
+    { key: CONTENT_KEYS.navLinks, value: parsed.data.nav as Json },
+    { key: CONTENT_KEYS.footerServices, value: parsed.data.services as Json },
+  ])
+}
+
+// --- Pie: redes sociales + lema + línea legal ----------------------------
+
+const httpsOrEmpty = z
+  .string()
+  .trim()
+  .max(300)
+  .refine((v) => v === '' || v.startsWith('https://'), 'Las URLs de redes deben empezar por https://')
+
+const FooterSchema = z.object({
+  facebook: httpsOrEmpty,
+  instagram: httpsOrEmpty,
+  linkedin: httpsOrEmpty,
+  footerTagline: z.string().trim().min(1, 'El lema del pie no puede estar vacío.').max(300),
+  legal: z.string().trim().min(1, 'La línea legal no puede estar vacía.').max(200),
+})
+
+export async function saveFooterAction(_prev: CmsState, formData: FormData): Promise<CmsState> {
+  const parsed = FooterSchema.safeParse({
+    facebook: formData.get('facebook') ?? '',
+    instagram: formData.get('instagram') ?? '',
+    linkedin: formData.get('linkedin') ?? '',
+    footerTagline: formData.get('footerTagline') ?? '',
+    legal: formData.get('legal') ?? '',
+  })
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Datos inválidos.' }
+
+  return saveKeys([
+    {
+      key: CONTENT_KEYS.social,
+      value: {
+        facebook: parsed.data.facebook,
+        instagram: parsed.data.instagram,
+        linkedin: parsed.data.linkedin,
+      } as Json,
+    },
+    { key: CONTENT_KEYS.footerTagline, value: parsed.data.footerTagline },
+    { key: CONTENT_KEYS.legalLine, value: parsed.data.legal },
+  ])
+}
+
+// --- Home: listas (bullets, estadísticas, proceso, equipo) ---------------
+
+const HomeTextsSchema = z.object({
+  bullets: z.array(z.string().trim().min(1).max(120)).min(1, 'Agrega al menos un punto.').max(8),
+  stats: z
+    .array(
+      z.object({
+        value: z.string().trim().min(1, 'Cada estadística necesita un valor.').max(20),
+        label: z.string().trim().min(1, 'Cada estadística necesita una etiqueta.').max(60),
+      })
+    )
+    .min(1)
+    .max(6),
+  steps: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1, 'Cada paso necesita un título.').max(60),
+        body: z.string().trim().min(1, 'Cada paso necesita una descripción.').max(300),
+      })
+    )
+    .min(1)
+    .max(6),
+  team: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1, 'Cada integrante necesita un nombre.').max(80),
+        role: z.string().trim().min(1, 'Cada integrante necesita un cargo.').max(80),
+      })
+    )
+    .min(1)
+    .max(12),
+})
+
+export async function saveHomeTextsAction(_prev: CmsState, formData: FormData): Promise<CmsState> {
+  const bullets = formData.getAll('bullet').map(String)
+  const statValues = formData.getAll('statValue').map(String)
+  const statLabels = formData.getAll('statLabel').map(String)
+  const stepTitles = formData.getAll('stepTitle').map(String)
+  const stepBodies = formData.getAll('stepBody').map(String)
+  const memberNames = formData.getAll('memberName').map(String)
+  const memberRoles = formData.getAll('memberRole').map(String)
+
+  const payload = {
+    bullets,
+    stats: statValues.map((value, i) => ({ value, label: statLabels[i] ?? '' })),
+    steps: stepTitles.map((title, i) => ({ title, body: stepBodies[i] ?? '' })),
+    team: memberNames.map((name, i) => ({ name, role: memberRoles[i] ?? '' })),
+  }
+
+  const parsed = HomeTextsSchema.safeParse(payload)
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Datos inválidos.' }
+
+  return saveKeys([
+    { key: CONTENT_KEYS.aboutBullets, value: parsed.data.bullets as Json },
+    { key: CONTENT_KEYS.stats, value: parsed.data.stats as Json },
+    { key: CONTENT_KEYS.processSteps, value: parsed.data.steps as Json },
+    { key: CONTENT_KEYS.team, value: parsed.data.team as Json },
+  ])
 }

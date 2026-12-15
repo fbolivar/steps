@@ -1,4 +1,4 @@
-import { PARTNERS } from '@/shared/constants/site'
+import type { Partner } from '@/shared/constants/site'
 import { PartnerLogo } from './partner-logo'
 
 /**
@@ -14,18 +14,18 @@ import { PartnerLogo } from './partner-logo'
  *    desplazable a mano;
  *  - la segunda copia va oculta a lectores de pantalla (`aria-hidden`).
  */
-export function PartnersMarquee() {
+export function PartnersMarquee({ partners }: { partners: readonly Partner[] }) {
   return (
     <div className="marquee" role="region" aria-label="Aseguradoras aliadas">
       <ul className="marquee__track">
-        {PARTNERS.map((p) => (
-          <li key={p.logo ?? p.name} className="marquee__item">
+        {partners.map((p, i) => (
+          <li key={p.logo ?? `${p.name}-${i}`} className="marquee__item">
             <PartnerLogo partner={p} baseHeight={34} eager />
           </li>
         ))}
         {/* Copia para el bucle continuo: decorativa, no se anuncia. */}
-        {PARTNERS.map((p) => (
-          <li key={`dup-${p.logo ?? p.name}`} className="marquee__item" aria-hidden="true">
+        {partners.map((p, i) => (
+          <li key={`dup-${p.logo ?? p.name}-${i}`} className="marquee__item" aria-hidden="true">
             <PartnerLogo partner={p} baseHeight={34} eager />
           </li>
         ))}
