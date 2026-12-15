@@ -34,6 +34,15 @@ const nextConfig: NextConfig = {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
 
+  async redirects() {
+    return [
+      // `/dashboard` era un stub del andamiaje; el portal real de agentes
+      // vive en `/portal`. Redirección temporal (307) para no cachearla de
+      // forma permanente por si se construye un dashboard propio más adelante.
+      { source: '/dashboard', destination: '/portal', permanent: false },
+    ]
+  },
+
   // Activa el MCP server en /_next/mcp (Next.js 16+)
   experimental: {
     mcpServer: true,
