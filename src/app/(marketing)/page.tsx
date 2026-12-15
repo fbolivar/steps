@@ -27,6 +27,7 @@ import {
   TRUST_STATS,
   PROCESS_STEPS,
   TEAM,
+  SEGMENTS,
 } from '@/shared/constants/site'
 
 const STEP_ICONS = [FileText, Settings2, ShieldStep]
@@ -120,11 +121,46 @@ export default async function HomePage() {
         </Container>
       </Section>
 
-      {/* ===== SERVICES ===== */}
+      {/* ===== SEGMENTOS ===== */}
       <Section>
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>Nuestros seguros</Eyebrow>
+            <Eyebrow>Para quién aseguramos</Eyebrow>
+            <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">
+              Soluciones para cada necesidad
+            </h2>
+            <p className="mt-4 text-navy-600">
+              Personas, empresas y grupos: elige por dónde empezar.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {Object.values(SEGMENTS).map((seg) => (
+              <Link
+                key={seg.slug}
+                href={`/seguros/${seg.slug}`}
+                className="card-soft group overflow-hidden transition-shadow hover:shadow-card"
+              >
+                <ImagePlaceholder src={PHOTO[seg.slug]} className="aspect-[16/10] w-full" />
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-navy-900">{seg.title}</h3>
+                  <p className="mt-2 text-sm text-navy-600">{seg.subtitle}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-primary">
+                    Ver seguros{' '}
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* ===== SERVICES ===== */}
+      <Section variant="mist">
+        <Container>
+          <div className="mx-auto max-w-2xl text-center">
+            <Eyebrow>Seguros destacados</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">
               Seguros confiables, cuando los necesites
             </h2>
@@ -164,7 +200,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ===== TESTIMONIALS + PARTNERS ===== */}
-      <Section variant="mist">
+      <Section>
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
             <Eyebrow>Testimonios</Eyebrow>
@@ -206,7 +242,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ===== TEAM ===== */}
-      <Section>
+      <Section variant="mist">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <Eyebrow>Nuestro equipo</Eyebrow>
@@ -228,7 +264,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ===== HOW WE WORK ===== */}
-      <Section variant="mist">
+      <Section>
         <Container className="grid items-center gap-12 lg:grid-cols-2">
           <div className="relative">
             <ImagePlaceholder src={PHOTO.advisory} className="aspect-[4/3] w-full" />
