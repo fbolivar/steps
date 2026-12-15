@@ -114,7 +114,7 @@ export default async function HomePage() {
               </Link>
               <div className="rounded-2xl bg-brand-primary px-6 py-4 text-white">
                 <p className="font-display text-3xl">+15</p>
-                <p className="text-xs text-white/70">Aseguradoras aliadas</p>
+                <p className="text-xs text-white/70">Aseguradoras</p>
               </div>
             </div>
           </div>

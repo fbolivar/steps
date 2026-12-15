@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description:
       'Agencia de seguros en Colombia. Soluciones para personas, familias, empresas y ' +
-      'cooperativas, con asesoría transparente y más de 15 aseguradoras aliadas.',
+      'cooperativas, con asesoría transparente y más de 15 aseguradoras.',
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
     manifest: '/manifest.webmanifest',
     applicationName: tenant.nombre_comercial,

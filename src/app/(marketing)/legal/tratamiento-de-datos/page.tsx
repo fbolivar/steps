@@ -41,7 +41,7 @@ export default async function DataPolicyPage() {
             <h2 className="text-xl font-semibold text-navy-900">3. Finalidad</h2>
             <p className="mt-2">
               Los datos se utilizan exclusivamente para gestionar su solicitud de cotización, contactarlo con un
-              asesor, intermediar la póliza ante las aseguradoras aliadas y cumplir obligaciones legales. No
+              asesor, intermediar la póliza ante las aseguradoras y cumplir obligaciones legales. No
               comercializamos sus datos con terceros ajenos a esta finalidad.
             </p>
           </section>

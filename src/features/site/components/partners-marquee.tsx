@@ -2,7 +2,7 @@ import type { Partner } from '@/shared/constants/site'
 import { PartnerLogo } from './partner-logo'
 
 /**
- * Carrusel continuo de aseguradoras aliadas.
+ * Carrusel continuo de aseguradoras.
  *
  * Es un marquee de CSS puro: la pista lleva la lista DOS veces y se desplaza
  * media pista, así el bucle no tiene costura ni salto. Sin JavaScript, sin
@@ -16,7 +16,7 @@ import { PartnerLogo } from './partner-logo'
  */
 export function PartnersMarquee({ partners }: { partners: readonly Partner[] }) {
   return (
-    <div className="marquee" role="region" aria-label="Aseguradoras aliadas">
+    <div className="marquee" role="region" aria-label="Aseguradoras">
       <ul className="marquee__track">
         {partners.map((p, i) => (
           <li key={p.logo ?? `${p.name}-${i}`} className="marquee__item">

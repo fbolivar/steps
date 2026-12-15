@@ -44,7 +44,7 @@ export function QuoteForm({
         <h2 className="mt-6 text-3xl text-navy-900">¡Gracias por confiar en nosotros!</h2>
         <p className="mt-3 text-navy-600">
           En breve, uno de nuestros asesores se pondrá en contacto contigo para darte la mejor alternativa entre
-          nuestras aseguradoras aliadas.
+          nuestras aseguradoras.
         </p>
         {state.reference && (
           <p className="mt-4 inline-block rounded-full bg-brand-primary/5 px-4 py-2 text-sm font-semibold text-brand-primary">

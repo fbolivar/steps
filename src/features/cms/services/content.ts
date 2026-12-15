@@ -176,7 +176,7 @@ function asNavLinks(value: unknown, fallback: NavLink[]): NavLink[] {
   return items.length ? items : fallback
 }
 
-/** Aseguradoras aliadas: nombre obligatorio; logo/ratio/dark opcionales. */
+/** Aseguradoras: nombre obligatorio; logo/ratio/dark opcionales. */
 function asPartners(value: unknown, fallback: Partner[]): Partner[] {
   if (!Array.isArray(value)) return fallback
   const items = value
@@ -256,7 +256,7 @@ export const getSiteCopy = cache(async (tenantId: string): Promise<SiteCopy> => 
   }
 })
 
-/** Aseguradoras aliadas resueltas (override `partners.list` sobre PARTNERS). */
+/** Aseguradoras resueltas (override `partners.list` sobre PARTNERS). */
 export const getSitePartners = cache(async (tenantId: string): Promise<Partner[]> => {
   const map = await getContentMap(tenantId)
   return asPartners(map[CONTENT_KEYS.partners], [...PARTNERS])

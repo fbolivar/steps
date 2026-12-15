@@ -112,7 +112,7 @@ export function HomeListsForm({
                     r.map((x, idx) => (idx === i ? { ...x, label: e.target.value } : x))
                   )
                 }
-                placeholder="Aseguradoras aliadas"
+                placeholder="Aseguradoras"
                 className="field"
               />
               {statRows.length > 1 && (

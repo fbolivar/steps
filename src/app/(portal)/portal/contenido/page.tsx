@@ -92,7 +92,7 @@ export default async function ContenidoPage() {
         </div>
       </Section>
 
-      <Section title="Aliados" hint="Aseguradoras aliadas: nombre, logo, orden y estilo. Aparecen en la página de Aliados y en el carrusel de la home.">
+      <Section title="Aseguradoras" hint="Aseguradoras: nombre, logo, orden y estilo. Aparecen en la página de Aseguradoras y en el carrusel de la home.">
         <PartnersForm partners={partners} count={copy.partnersCount} />
       </Section>
 

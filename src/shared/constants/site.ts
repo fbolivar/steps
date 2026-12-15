@@ -10,7 +10,7 @@ export const NAV_LINKS = [
 
 /** Aseguradoras y aliados que representa STEPS (sección 1 del brief). */
 /**
- * Aseguradoras aliadas.
+ * Aseguradoras.
  *
  * `logo` es el archivo dentro de `/public/logos` CON extensión. Si se omite —o
  * si el archivo no carga— la tarjeta muestra el nombre en texto, así el
@@ -129,7 +129,7 @@ export const ABOUT_BULLETS = [
 ] as const
 
 export const TRUST_STATS = [
-  { value: '15+', label: 'Aseguradoras aliadas' },
+  { value: '15+', label: 'Aseguradoras' },
   { value: '30+', label: 'Líneas de producto' },
   { value: '1 a 1', label: 'Asesoría personal' },
 ] as const
