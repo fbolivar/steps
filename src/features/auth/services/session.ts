@@ -77,3 +77,11 @@ export const getPortalContext = cache(async (): Promise<PortalContext | null> =>
 export function canManageQuotes(role: AppRole): boolean {
   return role === 'super_admin' || role === 'tenant_admin' || role === 'agente'
 }
+
+/**
+ * Roles que pueden editar el contenido del sitio (CMS). `editor_contenido` es
+ * el perfil "webmaster": solo administra contenido, no ve cotizaciones.
+ */
+export function canEditContent(role: AppRole): boolean {
+  return role === 'super_admin' || role === 'tenant_admin' || role === 'editor_contenido'
+}

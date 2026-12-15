@@ -1,15 +1,15 @@
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { LogOut, Inbox, Building2, Settings, UserCircle } from 'lucide-react'
-import { getPortalContext, canManageQuotes } from '@/features/auth/services/session'
+import { LogOut, Inbox, Building2, Settings, UserCircle, FileText } from 'lucide-react'
+import { getPortalContext, canManageQuotes, canEditContent } from '@/features/auth/services/session'
 import { logoutAction } from '@/features/auth/services/actions'
 import { Logo } from '@/shared/components/logo'
 import { Container } from '@/shared/components/layout-primitives'
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const ctx = await getPortalContext()
   if (!ctx) redirect('/login')
-  if (!canManageQuotes(ctx.role)) {
-    // editor_contenido u otros roles sin acceso a cotizaciones.
+  if (!canManageQuotes(ctx.role) && !canEditContent(ctx.role)) {
+    // Roles sin acceso al portal.
     redirect('/')
   }
 
@@ -18,10 +18,18 @@ export default async function PortalLayout({ children }: { children: React.React
       ? 'Super Admin'
       : ctx.role === 'tenant_admin'
         ? 'Administrador'
-        : 'Agente'
+        : ctx.role === 'editor_contenido'
+          ? 'Webmaster'
+          : 'Agente'
 
   const navItems = [
-    { href: '/portal', label: 'Cotizaciones', icon: Inbox, show: true },
+    { href: '/portal', label: 'Cotizaciones', icon: Inbox, show: canManageQuotes(ctx.role) },
+    {
+      href: '/portal/contenido',
+      label: 'Contenido',
+      icon: FileText,
+      show: canEditContent(ctx.role),
+    },
     {
       href: '/portal/configuracion',
       label: 'Configuración',

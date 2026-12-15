@@ -5,14 +5,16 @@ import { Container, Section, Eyebrow } from '@/shared/components/layout-primitiv
 import { PageHero } from '@/shared/components/page-hero'
 import { ImagePlaceholder } from '@/shared/components/image-placeholder'
 import { WhatsAppButton } from '@/shared/components/whatsapp-button'
-import { COMPANY, ABOUT_BULLETS } from '@/shared/constants/site'
+import { ABOUT_BULLETS } from '@/shared/constants/site'
 import { PHOTO } from '@/shared/lib/photos'
 import { getActiveTenant } from '@/shared/lib/tenant'
+import { getSiteCopy } from '@/features/cms/services/content'
 
 export const metadata: Metadata = { title: 'Nosotros' }
 
 export default async function NosotrosPage() {
   const tenant = await getActiveTenant()
+  const { company } = await getSiteCopy(tenant.id)
 
   return (
     <>
@@ -60,7 +62,7 @@ export default async function NosotrosPage() {
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">
               Asesoría transparente, del primer día al siniestro.
             </h2>
-            <p className="mt-4 text-navy-600">{COMPANY.mision}</p>
+            <p className="mt-4 text-navy-600">{company.mision}</p>
             <ul className="mt-6 space-y-3">
               {ABOUT_BULLETS.map((b) => (
                 <li key={b} className="flex items-center gap-3 text-navy-700">
@@ -116,14 +118,14 @@ export default async function NosotrosPage() {
               <Target className="h-6 w-6" />
             </span>
             <h2 className="mt-5 text-2xl font-bold text-navy-900">Misión</h2>
-            <p className="mt-3 text-navy-600">{COMPANY.mision}</p>
+            <p className="mt-3 text-navy-600">{company.mision}</p>
           </div>
           <div className="card-soft p-8">
             <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-accent/10 text-brand-accent">
               <Eye className="h-6 w-6" />
             </span>
             <h2 className="mt-5 text-2xl font-bold text-navy-900">Visión</h2>
-            <p className="mt-3 text-navy-600">{COMPANY.vision}</p>
+            <p className="mt-3 text-navy-600">{company.vision}</p>
           </div>
         </Container>
       </Section>
@@ -138,7 +140,7 @@ export default async function NosotrosPage() {
             </h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {COMPANY.filosofia.map((f) => (
+            {company.filosofia.map((f) => (
               <div key={f.title} className="card-soft p-6">
                 <Heart className="h-7 w-7 text-brand-accent" />
                 <h3 className="mt-4 text-lg font-semibold text-navy-900">{f.title}</h3>

@@ -1,5 +1,7 @@
+import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowRight, Inbox } from 'lucide-react'
+import { getPortalContext, canManageQuotes } from '@/features/auth/services/session'
 import { getQuotes, getStatusCounts, QUOTE_STATUSES, STATUS_LABEL, type QuoteStatus } from '@/features/quotes/services/inbox'
 import { StatusBadge } from '@/features/quotes/components/status-badge'
 
@@ -18,6 +20,10 @@ export default async function InboxPage({
 }: {
   searchParams: Promise<{ estado?: string }>
 }) {
+  // El webmaster (editor_contenido) no gestiona cotizaciones: va al CMS.
+  const ctx = await getPortalContext()
+  if (ctx && !canManageQuotes(ctx.role)) redirect('/portal/contenido')
+
   const { estado } = await searchParams
   const activeStatus = (QUOTE_STATUSES as string[]).includes(estado ?? '')
     ? (estado as QuoteStatus)

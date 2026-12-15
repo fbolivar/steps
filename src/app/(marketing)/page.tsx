@@ -21,20 +21,17 @@ import { TeamAvatar } from '@/features/site/components/team-avatar'
 import { FootprintWatermark } from '@/shared/components/brand-frame'
 import { FootprintTrail } from '@/shared/components/footprint-trail'
 import { PHOTO, photo } from '@/shared/lib/photos'
-import {
-  COMPANY,
-  ABOUT_BULLETS,
-  TRUST_STATS,
-  PROCESS_STEPS,
-  TEAM,
-  SEGMENTS,
-} from '@/shared/constants/site'
+import { ABOUT_BULLETS, TRUST_STATS, PROCESS_STEPS, TEAM } from '@/shared/constants/site'
+import { getSiteCopy } from '@/features/cms/services/content'
 
 const STEP_ICONS = [FileText, Settings2, ShieldStep]
 
 export default async function HomePage() {
   const tenant = await getActiveTenant()
-  const personas = await getInsuranceLines(tenant.id, 'personas')
+  const [personas, copy] = await Promise.all([
+    getInsuranceLines(tenant.id, 'personas'),
+    getSiteCopy(tenant.id),
+  ])
   const services = personas.slice(0, 4)
 
   return (
@@ -60,7 +57,7 @@ export default async function HomePage() {
             <p className="mt-4 font-display text-xl uppercase tracking-display text-brand-soft">
               Cada paso deja una huella, nosotros la protegemos
             </p>
-            <p className="mt-6 max-w-lg text-lg text-white/75">{COMPANY.mision}</p>
+            <p className="mt-6 max-w-lg text-lg text-white/75">{copy.company.mision}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/nosotros" className="btn-accent">
                 Conócenos <ArrowRight className="h-4 w-4" />
@@ -97,7 +94,7 @@ export default async function HomePage() {
           <div>
             <Eyebrow>Nosotros</Eyebrow>
             <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl">Porque tu tranquilidad importa</h2>
-            <p className="mt-4 text-navy-600">{COMPANY.vision}</p>
+            <p className="mt-4 text-navy-600">{copy.company.vision}</p>
             <ul className="mt-6 space-y-3">
               {ABOUT_BULLETS.map((b) => (
                 <li key={b} className="flex items-center gap-3 text-navy-700">
@@ -135,7 +132,7 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {Object.values(SEGMENTS).map((seg) => (
+            {Object.values(copy.segments).map((seg) => (
               <Link
                 key={seg.slug}
                 href={`/seguros/${seg.slug}`}

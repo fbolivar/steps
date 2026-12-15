@@ -9,6 +9,7 @@ import { WhatsAppButton } from '@/shared/components/whatsapp-button'
 import { Container, Section } from '@/shared/components/layout-primitives'
 import { PageHero } from '@/shared/components/page-hero'
 import { PHOTO } from '@/shared/lib/photos'
+import { getSiteCopy } from '@/features/cms/services/content'
 import { SEGMENTS, type SegmentSlug } from '@/shared/constants/site'
 
 function isSegment(v: string): v is SegmentSlug {
@@ -37,14 +38,17 @@ export default async function SegmentPage({ params }: { params: Promise<{ segmen
 
   const meta = SEGMENTS[segment]
   const tenant = await getActiveTenant()
-  const lines = await getInsuranceLines(tenant.id, segment)
+  const [lines, copy] = await Promise.all([
+    getInsuranceLines(tenant.id, segment),
+    getSiteCopy(tenant.id),
+  ])
 
   return (
     <>
       <PageHero
         eyebrow={SEGMENT_EYEBROW[segment]}
         title={meta.title}
-        subtitle={meta.subtitle}
+        subtitle={copy.segments[segment].subtitle}
         photoSrc={PHOTO[segment]}
       />
 

@@ -6,12 +6,13 @@ import { Container, Section } from '@/shared/components/layout-primitives'
 import { PageHero } from '@/shared/components/page-hero'
 import { PHOTO } from '@/shared/lib/photos'
 import { ContactForm } from '@/features/site/components/contact-form'
-import { CONTACT_AREAS } from '@/shared/constants/site'
+import { getSiteCopy } from '@/features/cms/services/content'
 
 export const metadata: Metadata = { title: 'Contacto' }
 
 export default async function ContactoPage() {
   const tenant = await getActiveTenant()
+  const { contactAreas } = await getSiteCopy(tenant.id)
 
   return (
     <>
@@ -65,7 +66,7 @@ export default async function ContactoPage() {
             <div className="card-soft p-5">
               <h2 className="text-sm font-semibold text-navy-900">Escríbenos según tu necesidad</h2>
               <ul className="mt-4 divide-y divide-steel">
-                {CONTACT_AREAS.map((c) => (
+                {contactAreas.map((c) => (
                   <li key={c.email} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5">
                     <span className="inline-flex items-center gap-2 text-sm font-semibold text-navy-900">
                       <span className="h-1.5 w-1.5 shrink-0 bg-brand-accent" />
