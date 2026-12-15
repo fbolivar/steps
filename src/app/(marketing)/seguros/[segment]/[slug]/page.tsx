@@ -66,7 +66,7 @@ export default async function LineDetailPage({
       <PageHero eyebrow={`Seguro de ${SEGMENTS[segment].slug}`} title={line.name} subtitle={line.short_description ?? undefined} photoSrc={photo(line.slug, 1600, 700)}>
         <Link
           href={`/seguros/${segment}`}
-          className="mb-2 inline-flex items-center gap-1 text-sm text-white/60 hover:text-brand-accent"
+          className="mb-3 flex w-fit items-center gap-1 text-sm text-white/60 hover:text-brand-accent"
         >
           <ChevronLeft className="h-4 w-4" />
           {SEGMENTS[segment].title}
