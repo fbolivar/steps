@@ -64,7 +64,7 @@ export function Header({
                   href="/login"
                   className="inline-flex items-center gap-1.5 font-medium hover:text-white"
                 >
-                  <LockKeyhole className="h-3.5 w-3.5 text-brand-soft" /> Portal de agentes
+                  <LockKeyhole className="h-3.5 w-3.5 text-brand-soft" /> Portal
                 </Link>
                 <span aria-hidden="true" className="h-3 w-px bg-white/20" />
               </>
@@ -132,7 +132,7 @@ export function Header({
                   className="mt-3 inline-flex items-center justify-center gap-1.5 border-t border-steel px-2 pt-4 text-sm font-medium text-navy-600 hover:text-brand-accent"
                   onClick={() => setOpen(false)}
                 >
-                  <LockKeyhole className="h-4 w-4" /> Portal de agentes
+                  <LockKeyhole className="h-4 w-4" /> Portal
                 </Link>
               )}
             </Container>

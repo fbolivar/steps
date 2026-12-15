@@ -66,7 +66,7 @@ export function Footer({
             {FEATURES.portalLink && (
               <li>
                 <Link href="/login" className="text-white/60 hover:text-brand-soft">
-                  Portal de agentes
+                  Portal
                 </Link>
               </li>
             )}
