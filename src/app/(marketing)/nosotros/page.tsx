@@ -23,8 +23,8 @@ export default async function NosotrosPage() {
         photoSrc={PHOTO.nosotros}
       />
 
-      {/* Respaldo en cada paso: complementa el mensaje del hero */}
-      <Section>
+      {/* Promesa + esencia en una sola sección, para no duplicar el espaciado */}
+      <Section className="pt-12 sm:pt-16">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <Eyebrow>Nuestra promesa</Eyebrow>
@@ -51,11 +51,9 @@ export default async function NosotrosPage() {
             </p>
           </div>
         </Container>
-      </Section>
 
-      {/* Intro con foto + bullets */}
-      <Section>
-        <Container className="grid items-center gap-12 lg:grid-cols-2">
+        {/* Intro con foto + bullets */}
+        <Container className="mt-16 grid items-center gap-12 lg:grid-cols-2">
           <ImagePlaceholder src={PHOTO.about} className="aspect-[4/3] w-full" />
           <div>
             <Eyebrow>Nuestra esencia</Eyebrow>
