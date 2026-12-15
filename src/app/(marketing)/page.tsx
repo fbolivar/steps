@@ -220,7 +220,7 @@ export default async function HomePage() {
         <div className="mt-14">
           <Container>
             <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">
-              {h['home.partnersStrip'].title}
+              {h['home.partnersStrip'].eyebrow}
             </p>
           </Container>
           {/* A ancho completo: el carrusel se ve mejor sin los márgenes del contenedor. */}
