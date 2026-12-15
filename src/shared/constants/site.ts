@@ -70,16 +70,20 @@ export const COMPANY = {
     'construyendo relaciones de largo plazo basadas en confianza y resultados.',
   filosofia: [
     {
+      title: 'Experiencia',
+      body: 'Conocemos el mercado asegurador y utilizamos nuestra experiencia para encontrar soluciones adecuadas para cada riesgo.',
+    },
+    {
+      title: 'Cercanía',
+      body: 'Detrás de STEPS hay personas. Por eso nuestros clientes siempre encuentran un equipo dispuesto a escuchar, asesorar y responder.',
+    },
+    {
       title: 'Transparencia',
-      body: 'Te explicamos con claridad qué cubre y qué no cubre cada póliza, sin letra menuda.',
+      body: 'Explicamos las coberturas, condiciones y alternativas con claridad para que cada decisión sea informada.',
     },
     {
-      title: 'Compromiso',
-      body: 'Acompañamos el proceso completo: desde la cotización hasta el momento del siniestro.',
-    },
-    {
-      title: 'Servicio excepcional',
-      body: 'Un asesor real, disponible por los canales que prefieras, no un formulario sin respuesta.',
+      title: 'Acompañamiento',
+      body: 'Estamos presentes desde el análisis inicial y la contratación hasta las renovaciones y la atención de siniestros.',
     },
   ],
 } as const

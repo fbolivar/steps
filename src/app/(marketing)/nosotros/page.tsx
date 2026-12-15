@@ -139,7 +139,7 @@ export default async function NosotrosPage() {
               Transparencia y compromiso en cada póliza
             </h2>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {COMPANY.filosofia.map((f) => (
               <div key={f.title} className="card-soft p-6">
                 <Heart className="h-7 w-7 text-brand-accent" />
