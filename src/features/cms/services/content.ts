@@ -62,6 +62,7 @@ export type SiteCopy = {
   }
   segments: Record<SegmentSlug, { slug: SegmentSlug; title: string; subtitle: string }>
   contactAreas: ContactArea[]
+  partnersCount: string
   aboutBullets: string[]
   stats: Stat[]
   processSteps: ProcessStep[]
@@ -99,6 +100,7 @@ export const CONTENT_KEYS = {
   vision: 'company.vision',
   filosofia: 'company.filosofia',
   contactAreas: 'contact.areas',
+  partnersCount: 'partners.count',
   segmentSubtitle: (slug: SegmentSlug) => `segment.${slug}.subtitle`,
   image: (slot: PhotoSlot) => `image.${slot}`,
   aboutBullets: 'home.aboutBullets',
@@ -237,6 +239,7 @@ export const getSiteCopy = cache(async (tenantId: string): Promise<SiteCopy> => 
     },
     segments,
     contactAreas: asContactAreas(map[CONTENT_KEYS.contactAreas], [...CONTACT_AREAS]),
+    partnersCount: asString(map[CONTENT_KEYS.partnersCount], '18'),
     aboutBullets: asStringList(map[CONTENT_KEYS.aboutBullets], [...ABOUT_BULLETS]),
     stats: asPairList<Stat, 'value' | 'label'>(map[CONTENT_KEYS.stats], ['value', 'label'], [
       ...TRUST_STATS,

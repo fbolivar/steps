@@ -81,7 +81,7 @@ export default async function ContenidoPage() {
       </Section>
 
       <Section title="Aliados" hint="Aseguradoras aliadas: nombre, logo, orden y estilo. Aparecen en la página de Aliados y en el carrusel de la home.">
-        <PartnersForm partners={partners} />
+        <PartnersForm partners={partners} count={copy.partnersCount} />
       </Section>
 
       <Section title="Home — listas" hint="Puntos de Nosotros, estadísticas, pasos del proceso y equipo que se muestran en la home.">

@@ -155,7 +155,7 @@ function PartnerRow({
   )
 }
 
-export function PartnersForm({ partners }: { partners: Partner[] }) {
+export function PartnersForm({ partners, count }: { partners: Partner[]; count: string }) {
   const [state, action, pending] = useActionState<CmsState, FormData>(savePartnersAction, {})
   const [rows, setRows] = useState<Partner[]>(partners.length ? partners : [{ name: '' }])
 
@@ -174,6 +174,16 @@ export function PartnersForm({ partners }: { partners: Partner[] }) {
 
   return (
     <form action={action} className="space-y-3">
+      <div className="rounded-xl border border-steel bg-mist/40 p-3">
+        <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-navy-400">
+          Número que se muestra en los textos
+        </label>
+        <input name="count" defaultValue={count} className="field max-w-[8rem]" placeholder="18" />
+        <p className="mt-1 text-xs text-navy-400">
+          Aparece en «Contamos con N compañías…», «Comparamos entre N aseguradoras» y «Ver las N
+          aseguradoras». Es independiente de cuántos logos listes abajo.
+        </p>
+      </div>
       {rows.map((row, i) => (
         <PartnerRow
           key={i}

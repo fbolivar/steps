@@ -221,6 +221,7 @@ export async function resetImageAction(_prev: CmsState, formData: FormData): Pro
 // --- Aliados: lista de aseguradoras + subida de logos --------------------
 
 const PartnersSchema = z.object({
+  count: z.string().trim().min(1, 'Indica el número que se muestra en los textos.').max(10),
   items: z
     .array(
       z.object({
@@ -238,6 +239,7 @@ export async function savePartnersAction(_prev: CmsState, formData: FormData): P
   const logos = formData.getAll('logo').map(String)
   const ratios = formData.getAll('ratio').map(String)
   const darks = formData.getAll('dark').map(String)
+  const count = String(formData.get('count') ?? '')
 
   const items = names.map((name, i) => {
     const ratioNum = Number(ratios[i])
@@ -249,7 +251,7 @@ export async function savePartnersAction(_prev: CmsState, formData: FormData): P
     }
   })
 
-  const parsed = PartnersSchema.safeParse({ items })
+  const parsed = PartnersSchema.safeParse({ count, items })
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Datos inválidos.' }
 
   // Normaliza para el JSON: sin claves undefined.
@@ -260,7 +262,10 @@ export async function savePartnersAction(_prev: CmsState, formData: FormData): P
     ...(p.dark ? { dark: true } : {}),
   }))
 
-  return saveKeys([{ key: CONTENT_KEYS.partners, value: clean as Json }])
+  return saveKeys([
+    { key: CONTENT_KEYS.partners, value: clean as Json },
+    { key: CONTENT_KEYS.partnersCount, value: parsed.data.count },
+  ])
 }
 
 /** Sube el logo de un aliado y devuelve su URL pública (llamada imperativa). */

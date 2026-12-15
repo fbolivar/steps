@@ -3,15 +3,16 @@ import { Container, Section } from '@/shared/components/layout-primitives'
 import { PageHero } from '@/shared/components/page-hero'
 import { PartnerLogo } from '@/features/site/components/partner-logo'
 import { getActiveTenant } from '@/shared/lib/tenant'
-import { getSiteImages, getSitePartners } from '@/features/cms/services/content'
+import { getSiteImages, getSitePartners, getSiteCopy } from '@/features/cms/services/content'
 
 export const metadata: Metadata = { title: 'Aliados' }
 
 export default async function AliadosPage() {
   const tenant = await getActiveTenant()
-  const [images, partners] = await Promise.all([
+  const [images, partners, copy] = await Promise.all([
     getSiteImages(tenant.id),
     getSitePartners(tenant.id),
+    getSiteCopy(tenant.id),
   ])
 
   return (
@@ -19,7 +20,7 @@ export default async function AliadosPage() {
       <PageHero
         eyebrow="Respaldo"
         title="Nuestras aseguradoras aliadas"
-        subtitle="Contamos con 18 compañías de seguros líderes en el mercado asegurador. Eso nos permite comparar y elegir la mejor alternativa para cada protección, sin necesidad de atarte a una sola compañía."
+        subtitle={`Contamos con ${copy.partnersCount} compañías de seguros líderes en el mercado asegurador. Eso nos permite comparar y elegir la mejor alternativa para cada protección, sin necesidad de atarte a una sola compañía.`}
         photoSrc={images.aliados}
       />
 
