@@ -176,12 +176,13 @@ export function PartnersForm({ partners, count }: { partners: Partner[]; count: 
     <form action={action} className="space-y-3">
       <div className="rounded-xl border border-steel bg-mist/40 p-3">
         <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-navy-400">
-          Número que se muestra en los textos
+          Número de aseguradoras que se muestra en los textos
         </label>
-        <input name="count" defaultValue={count} className="field max-w-[8rem]" placeholder="18" />
+        <input name="count" defaultValue={count} className="field max-w-[8rem]" placeholder="20" />
         <p className="mt-1 text-xs text-navy-400">
-          Aparece en «Contamos con N compañías…», «Comparamos entre N aseguradoras» y «Ver las N
-          aseguradoras». Es independiente de cuántos logos listes abajo.
+          Aparece en «Contamos con N aseguradoras, 2 afianzadoras y una asistencia en viaje…»,
+          «Comparamos entre N aseguradoras» y «Ver las N aseguradoras». Es independiente de cuántos
+          logos listes abajo.
         </p>
       </div>
       {rows.map((row, i) => (

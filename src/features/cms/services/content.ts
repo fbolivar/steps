@@ -240,7 +240,7 @@ export const getSiteCopy = cache(async (tenantId: string): Promise<SiteCopy> => 
     },
     segments,
     contactAreas: asContactAreas(map[CONTENT_KEYS.contactAreas], [...CONTACT_AREAS]),
-    partnersCount: asString(map[CONTENT_KEYS.partnersCount], '18'),
+    partnersCount: asString(map[CONTENT_KEYS.partnersCount], '20'),
     aboutBullets: asStringList(map[CONTENT_KEYS.aboutBullets], [...ABOUT_BULLETS]),
     stats: asPairList<Stat, 'value' | 'label'>(map[CONTENT_KEYS.stats], ['value', 'label'], [
       ...TRUST_STATS,
