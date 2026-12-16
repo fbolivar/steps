@@ -19,7 +19,7 @@ import type { Partner } from '@/shared/constants/site'
  * Altura relativa segun la proporcion (ancho/alto) del archivo.
  *
  * Fijar la misma altura para todos hace que los logos compactos (HDI, Cesce)
- * se vean diminutos al lado de los muy alargados (Mapfre, Previsora), porque
+ * se vean diminutos al lado de los muy alargados (Previsora), porque
  * lo que el ojo compara es la SUPERFICIE, no el alto. Estos factores igualan
  * el area aproximada: cuanto mas alargado el logo, menos alto se le da.
  */

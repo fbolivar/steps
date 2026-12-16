@@ -48,7 +48,6 @@ export const PARTNERS: readonly Partner[] = [
   { name: 'SBS', logo: 'sbs.png', ratio: 2.91 },
   { name: 'Afiancol', logo: 'afiancol.png', ratio: 2.98 },
   { name: 'Equidad', logo: 'equidad.png', ratio: 2.79 },
-  { name: 'Mapfre', logo: 'mapfre.png', ratio: 6.62 },
   { name: 'Confianza', logo: 'confianza.png', ratio: 3.21 },
   { name: 'Previsora', logo: 'previsora.png', ratio: 5.94 },
   { name: 'Grancolombiana de Fianzas', logo: 'grancolombiana-fianzas.png', ratio: 3.04, dark: true },

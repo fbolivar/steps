@@ -60,7 +60,7 @@ fiable es abrir la pagina en un navegador.
 ## Tamano visual (campo `ratio`)
 
 Fijar la misma altura para todos hace que los logos compactos (HDI, Cesce) se
-vean diminutos junto a los muy alargados (Mapfre, Previsora): el ojo compara
+vean diminutos junto a los muy alargados (Previsora): el ojo compara
 SUPERFICIE, no altura. Por eso cada entrada de `PARTNERS` lleva `ratio`
 (ancho/alto del archivo) y `<PartnerLogo/>` le asigna mas o menos alto segun
 ese valor.
